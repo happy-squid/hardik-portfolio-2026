@@ -1,23 +1,24 @@
 import { AppShell } from '../components/AppShell';
-import { Container, Reading } from '../components/Layout';
-import { ProjectMetadata } from '../components/ProjectMetadata';
-import { ValueAddedBlock } from '../components/ValueAddedBlock';
-import { CaseStudySection } from '../components/CaseStudySection';
-import { AirportContextSection } from '../components/AirportContextSection';
-import { GenUIServiceLayer } from '../components/GenUIServiceLayer';
-import { GenUIFlowSection } from '../components/GenUIFlowSection';
-import { KioskAccessSection } from '../components/KioskAccessSection';
-import { VehicleScreensGrid } from '../components/VehicleScreensGrid';
-import { DesignDecisionCards } from '../components/DesignDecisionCards';
-import { TestingNextSection } from '../components/TestingNextSection';
+import { Container } from '../components/Layout';
+import { AirportProjectHero } from '../components/AirportProjectHero';
+import { AirportProjectOverview } from '../components/AirportProjectOverview';
+import { AirportGenUIExperience } from '../components/AirportGenUIExperience';
+import { PassengerDeviationMap } from '../components/PassengerDeviationMap';
+import { AirportPersonalisedScreens } from '../components/AirportPersonalisedScreens';
+import { BusinessEvaluationFramework } from '../components/BusinessEvaluationFramework';
+import { SystemDependenciesSection } from '../components/SystemDependenciesSection';
+import { PhysicalAutonomousProductGallery } from '../components/PhysicalAutonomousProductGallery';
+import { ResearchLibrary } from '../components/ResearchLibrary';
+import { VisualValidationRoadmap } from '../components/VisualValidationRoadmap';
 import { ProjectFooterNav } from '../components/ProjectFooterNav';
 import { airportProject } from '../data/airport';
 
 /**
- * AirportProject is the V1 case-study page for the Airport AMR project.
+ * AirportProject is the recruiter-first case-study page for the Airport AMR project.
  * Content is sourced from `airportProject` in src/data/airport.ts. Sections are
  * rendered only when their data is present, so the page degrades gracefully.
- * The design system board is intentionally NOT rendered in V1.
+ * Dense or unresolved historical boards remain in the repository rather than
+ * being forced into the production narrative.
  */
 export function AirportProject() {
   const project = airportProject;
@@ -25,98 +26,32 @@ export function AirportProject() {
   return (
     <AppShell>
       <Container>
-        <div className="space-y-12 py-10 sm:space-y-16 sm:py-14 lg:py-16">
+        <div className="space-y-20 py-10 sm:space-y-28 sm:py-14 lg:space-y-32 lg:py-16">
+          <AirportProjectHero project={project} />
+          <AirportProjectOverview project={project} />
 
-          {/* 1. Title, subtitle, hero image */}
-          <section aria-label="Project overview">
-            <Reading className="mb-8">
-              <h1 className="text-3xl font-semibold tracking-tight text-[#111] sm:text-4xl lg:text-[2.75rem]">
-                {project.title}
-              </h1>
-              {project.subtitle && (
-                <p className="mt-3 text-base text-neutral-500 sm:text-lg">
-                  {project.subtitle}
-                </p>
-              )}
-            </Reading>
+          <AirportGenUIExperience />
 
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-lg bg-neutral-100 md:aspect-[16/7]">
-              <img
-                src={project.hero.src}
-                alt={project.hero.alt}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </section>
+          <PassengerDeviationMap />
 
-          {/* Metadata (maps airport metadata into the shared component shape) */}
-          <ProjectMetadata
-            metadata={{
-              readTime: project.metadata.readTime,
-              category: project.metadata.categories,
-              tools: project.metadata.tools,
-              projectType: project.metadata.projectType,
-              role: project.metadata.role,
-              scope: project.metadata.scope,
-            }}
-          />
+          <AirportPersonalisedScreens />
 
-          {/* Value added */}
-          <ValueAddedBlock
-            label={project.valueAdded.label}
-            statement={project.valueAdded.statement}
-          />
+          <BusinessEvaluationFramework />
 
-          {/* 2. My slice of the system */}
-          {project.context && <AirportContextSection data={project.context} />}
+          <SystemDependenciesSection />
 
-          {/* 3. The passenger interaction gap (text-only) */}
-          {project.interactionGap && (
-            <CaseStudySection
-              id="interaction-gap"
-              heading={project.interactionGap.heading}
-              lead={project.interactionGap.body}
-            >
-              {null}
-            </CaseStudySection>
-          )}
+          <PhysicalAutonomousProductGallery />
 
-          {/* 4. The service layer */}
-          {project.serviceLayer && (
-            <GenUIServiceLayer data={project.serviceLayer} />
-          )}
+          <ResearchLibrary />
 
-          {/* 5. From one passenger request to multiple actions */}
-          {project.genuiFlow && <GenUIFlowSection data={project.genuiFlow} />}
+          <VisualValidationRoadmap />
 
-          {/* 6. Kiosk as the physical entry point */}
-          {project.kioskAccess && (
-            <KioskAccessSection data={project.kioskAccess} />
-          )}
-
-          {/* 7. Vehicle screens for moving contexts */}
-          {project.vehicleScreens && (
-            <VehicleScreensGrid data={project.vehicleScreens} />
-          )}
-
-          {/* 8. Key design decisions */}
-          {project.designDecisions && (
-            <DesignDecisionCards data={project.designDecisions} />
-          )}
-
-          {/* 9. What I would test next */}
-          {project.testingNext && (
-            <TestingNextSection data={project.testingNext} />
-          )}
-
-          {/* 10. Closing CTA + navigation to home / other case study */}
           <ProjectFooterNav
             email="hardikmonga311@gmail.com"
             otherProjectHref="/projects/zomato-delivery"
             otherProjectTitle="Helping delivery partners find the right entrance after arrival"
             otherProjectDescription="Last-hundred-meter delivery friction, community landmarks, and rider-facing UI decisions."
           />
-
         </div>
       </Container>
     </AppShell>

@@ -7,6 +7,7 @@
 
   html {
     font-size: 16px;
+    font-family: 'Jaldi', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -16,7 +17,7 @@
     margin: 0;
     background: #ffffff;
     color: #111111;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: inherit;
     line-height: 1.6;
   }
 
@@ -35,14 +36,28 @@
     max-width: 100%;
   }
 
+  button, input, textarea, select {
+    font: inherit;
+  }
+
   button {
     cursor: pointer;
-    font-family: inherit;
   }
 }
 
 /* Focus ring visible only for keyboard navigation */
 @layer utilities {
+  /* Portfolio section kickers and metadata labels use Lekton; headings and body retain Jaldi. */
+  main :is(p, span, dt, label)[class*='uppercase'][class*='tracking'] {
+    font-family: 'Lekton', monospace;
+    font-weight: 700;
+  }
+
+  /* The three reconstructed phone paths retain their authored system/Barlow typography. */
+  #genui-experience [data-genui-path] :is(p, span, dt, label)[class*='uppercase'][class*='tracking'] {
+    font-family: inherit;
+  }
+
   .focus-visible-ring:focus-visible {
     outline: 2px solid #111111;
     outline-offset: 2px;

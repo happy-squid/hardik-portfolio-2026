@@ -78,8 +78,8 @@ export const homePageData: HomePageData = {
       tags: ['Interaction Design', 'Phygital UX', 'GenUI', 'Systems Thinking'],
       href: '/projects/airport-amr',
       thumbnail: {
-        src: '/projects/airport-amr/hero/hero-genui-in-airport.png',
-        alt: 'Passenger holding a phone in an airport, showing a GenUI assistant interface for flight and gate guidance.',
+        src: '/projects/airport-amr/hero/hero-genui-system-overview.webp',
+        alt: 'Passenger-service interface system showing flight, navigation, mobility, assistance, dining, shopping, and currency cards around a central phone.',
       },
       proof:
         'Shows how I design across phone, kiosk, vehicle interior, and exterior display surfaces.',

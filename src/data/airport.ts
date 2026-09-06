@@ -120,9 +120,9 @@ export interface AirportProjectData {
 
 export const airportProject: AirportProjectData = {
   slug: 'airport-amr',
-  title: 'Passenger interaction layers for autonomous airport mobility',
+  title: 'A passenger service layer for autonomous airport mobility',
   subtitle:
-    'A phygital thesis project designing GenUI cards, kiosks, and AMR screens for airport passenger guidance.',
+    'Designing GenUI, kiosk and vehicle interfaces that surface the right action when an airport journey changes.',
 
   metadata: {
     readTime: '6 min',
@@ -138,23 +138,23 @@ export const airportProject: AirportProjectData = {
     'This thesis was developed in a group context. Vehicle bodies and mobility concepts were team context; my individual contribution focused on passenger-facing GenUI interactions, kiosks, and AMR interface screens.',
 
   valueAdded: {
-    label: 'Value added for airport mobility systems',
+    label: 'Design objective',
     statement:
-      'Designed to reduce passenger decision friction by coordinating guidance across phone, kiosk, vehicle interior, and exterior display touchpoints.',
+      'Turn fragmented airport signals into one relevant action—and return the passenger to a clear next step toward boarding.',
   },
 
   hero: {
-    src: '/projects/airport-amr/hero/hero-genui-in-airport.png',
-    alt: 'Passenger holding a phone in an airport, showing a GenUI assistant interface for flight and gate guidance.',
+    src: '/projects/airport-amr/hero/hero-genui-system-overview.webp',
+    alt: 'Passenger-service interface system showing flight, navigation, mobility, assistance, dining, shopping, and currency cards around a central phone.',
   },
 
   // 1. My slice of the system
   context: {
-    heading: 'My slice of the system',
+    heading: 'Designing my layer of a team system',
     body: 'This thesis explored autonomous mobility in airport public-access spaces. The broader system included multiple AMR vehicle concepts developed across the team. My individual focus was the passenger-facing service layer: the GenUI cards, kiosks, vehicle screens, and guidance touchpoints that help passengers understand and use the system.',
     media: {
       src: '/projects/airport-amr/context/context-amr-fleet-overview.png',
-      alt: 'Three autonomous airport mobility vehicles parked outside a terminal: a group buggy, a personal pod, and a luggage unit.',
+      alt: 'A Group Pod, Personal Pod, and luggage-assistance concept shown together outside an airport terminal.',
       caption:
         'Group project context — three AMR vehicle concepts developed by the team. My individual contribution: the GenUI cards, kiosk interactions, and vehicle screen interfaces passengers use.',
     },
@@ -162,13 +162,13 @@ export const airportProject: AirportProjectData = {
 
   // 2. The passenger interaction gap
   interactionGap: {
-    heading: 'The passenger interaction gap',
-    body: 'After security, passengers often have to connect information from boards, signs, staff, apps, and their own sense of time. Autonomous airport vehicles add another question: what can this system do for me right now? Without clear interaction cues, the vehicle becomes one more thing to decode instead of a support layer.',
+    heading: 'The journey breaks between touchpoints',
+    body: 'Passengers often have to connect information from boards, signs, staff, apps and their own sense of time. When they need assistance, must change terminals, or cannot resolve a baggage or mobility issue, the next recovery step is rarely coordinated in one place.',
   },
 
   // 3. The service layer
   serviceLayer: {
-    heading: 'The service layer',
+    heading: 'A contextual interface, not another airport app',
     body: 'I designed GenUI as a contextual card layer rather than a standalone airport app. Each card responds to the passenger\u2019s current moment: gate status, navigation, baggage, assistance, pod booking, or gate change. The goal was to surface the next useful action without asking passengers to search through another menu.',
     media: {
       src: '/projects/airport-amr/screens/genui-card-system-overview.png',
@@ -181,7 +181,7 @@ export const airportProject: AirportProjectData = {
 
   // 4. From one passenger request to multiple actions
   genuiFlow: {
-    heading: 'From one passenger request to multiple actions',
+    heading: 'One request becomes a coordinated action surface',
     body: 'A passenger can start with a simple request about their flight. The response can combine multiple outputs: a flight card, route guidance, and an assistance card. This turns the assistant from a text answer into an action surface.',
     media: {
       src: '/projects/airport-amr/screens/genui-conversation-flow.png',
@@ -220,8 +220,8 @@ export const airportProject: AirportProjectData = {
       },
       {
         src: '/projects/airport-amr/screens/vehicle-interior-screen-checkin.png',
-        alt: 'An interior roof-mounted vehicle screen showing check-in zone, destination, gate timing, and seat occupancy.',
-        caption: 'Interior check-in display: destination, gate timing, and occupancy at a glance.',
+        alt: 'A Group Pod exterior display reading 04 Check-in Zone A and Sharma Group, confirming the assigned vehicle and destination before boarding.',
+        caption: 'Group Pod exterior display: assignment and destination confirmation before boarding.',
       },
       {
         src: '/projects/airport-amr/screens/vehicle-interior-screen-where-next.png',
@@ -235,8 +235,8 @@ export const airportProject: AirportProjectData = {
         text: 'Route, ETA, and destination readable before boarding.',
       },
       {
-        title: 'Interior check-in display',
-        text: 'Destination, gate timing, and occupancy visible at a glance.',
+        title: 'Group Pod exterior display',
+        text: 'Assignment and destination confirmation visible before boarding.',
       },
       {
         title: 'In-ride prompt',
@@ -247,7 +247,7 @@ export const airportProject: AirportProjectData = {
 
   // 7. Key design decisions
   designDecisions: {
-    heading: 'Key design decisions',
+    heading: 'Decisions that shaped the product',
     decisions: [
       {
         title: 'Cards, not another airport app',
@@ -255,7 +255,7 @@ export const airportProject: AirportProjectData = {
         decision:
           'Use GenUI cards as a contextual layer that appears around the passenger\u2019s current need.',
         tradeoff:
-          'This depends on access to flight and location context. If context is unavailable, kiosk access becomes the fallback.',
+          'This depends on access to flight and location context. The kiosk remains a parallel physical entry, while live kiosk-to-fleet synchronisation is assumed.',
       },
       {
         title: 'Information density changes by surface',
@@ -283,7 +283,7 @@ export const airportProject: AirportProjectData = {
 
   // 9. What I would test next
   testingNext: {
-    heading: 'What I would test next',
+    heading: 'What this thesis still needs to prove',
     body: 'This was a thesis prototype, not a deployed airport system. In a real pilot, I would test whether passengers notice the prompts while moving with bags, whether GenUI cards feel trustworthy when context is incomplete, and which touchpoint passengers prefer when they are under time pressure.',
   },
 
