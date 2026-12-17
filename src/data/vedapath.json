@@ -1,0 +1,226 @@
+[
+  {
+    "type": "h1",
+    "html": "<strong>Vedapath Redesign:</strong> Navigating Hindu Scriptures in a Mobile App"
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/01.png",
+    "alt": "Vedapath redesign overview",
+    "caption": ""
+  },
+  {
+    "type": "h2",
+    "html": "Background: How I Found Vedapath"
+  },
+  {
+    "type": "p",
+    "html": "I was looking for a simple app for my mom to read the Ramayana.<br />Most Scripture apps felt the same with heavy interfaces, ads everywhere, and too many taps between me and a single verse."
+  },
+  {
+    "type": "p",
+    "html": "Then I found <strong>Vedapath</strong>."
+  },
+  {
+    "type": "p",
+    "html": "Vedapath had something I hadn’t seen before:<br />you could ask it about a problem be it confusion, anger, fear,<br />and it would show verses from scriptures that spoke to it."
+  },
+  {
+    "type": "p",
+    "html": "That idea instantly caught my attention.<br />Spiritual guidance, but contextual. Ancient wisdom, but conversational."
+  },
+  {
+    "type": "p",
+    "html": "The concept was strong.<br />The execution… not so much."
+  },
+  {
+    "type": "h2",
+    "html": "Issue #1: Fixing the Home Page"
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/02.png",
+    "alt": "Original Vedapath homepage",
+    "caption": ""
+  },
+  {
+    "type": "p",
+    "html": "When I opened the home page, I expected to see scriptures."
+  },
+  {
+    "type": "p",
+    "html": "What I got instead was… everything else."
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/03.png",
+    "alt": "Competing homepage choices",
+    "caption": ""
+  },
+  {
+    "type": "p",
+    "html": "The app threw four different choices at once, each asking for attention, none offering direction."
+  },
+  {
+    "type": "p",
+    "html": "There was no visual hierarchy, no calm space to begin."
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/04.png",
+    "alt": "Simplified homepage hierarchy",
+    "caption": ""
+  },
+  {
+    "type": "p",
+    "html": "So, I simplified.<br />Fewer actions. Clearer groups. More silence between things."
+  },
+  {
+    "type": "p",
+    "html": "The design now leads with what matters, that is, the scriptures."
+  },
+  {
+    "type": "p",
+    "html": "It wasn’t just aesthetic. It was about reducing choices (<a href=\"https://www.interaction-design.org/literature/topics/hick-s-law?utm_source=chatgpt.com\" target=\"_blank\" rel=\"noreferrer\">Hick’s Law</a>), easing mental load (<a href=\"https://lawsofux.com/cognitive-load/\" target=\"_blank\" rel=\"noreferrer\">Cognitive Load Theory</a>), and restoring visual order (<a href=\"https://lawsofux.com/law-of-pr%C3%A4gnanz/\" target=\"_blank\" rel=\"noreferrer\">Law of Prägnanz</a>)."
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/05.png",
+    "alt": "Redesigned icons and scripture navigation",
+    "caption": "Easier to comprehend Icon Design and added scriptures button in Nav Bar for ease of access."
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/06.png",
+    "alt": "Scripture thumbnail visual language",
+    "caption": "A mix of modern and ancient aesthetic defining visual language of the app."
+  },
+  {
+    "type": "p",
+    "html": "Each scripture lacked the visuals people instinctively look for."
+  },
+  {
+    "type": "p",
+    "html": "We’re used to the familiar covers of <em>Ramayana</em> and <em>Mahabharata, </em>anchors of recognition."
+  },
+  {
+    "type": "p",
+    "html": "I brought that familiarity back through recreated thumbnails."
+  },
+  {
+    "type": "h2",
+    "html": "Redesigned Homepage"
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/07.png",
+    "alt": "Redesigned Vedapath homepage",
+    "caption": ""
+  },
+  {
+    "type": "p",
+    "html": "✅ A calmer hierarchy that brings focus to scriptures first."
+  },
+  {
+    "type": "p",
+    "html": "✅ Fewer competing actions on the screen."
+  },
+  {
+    "type": "p",
+    "html": "✅ Unified colors and icon styles to build devotional familiarity."
+  },
+  {
+    "type": "p",
+    "html": "Less noise. More intent.<br />Now, the first tap feels like a choice, not a test."
+  },
+  {
+    "type": "h2",
+    "html": "Issue #2: Rethinking the Journey to Each Shloka"
+  },
+  {
+    "type": "p",
+    "html": "Reading a <em>shloka</em> wasn’t the problem. Reaching one was."
+  },
+  {
+    "type": "p",
+    "html": "The older flow had too many steps before you could actually start reading.<br />By the time you reached the verse, the intent was gone."
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/08.png",
+    "alt": "Original journey to a shloka",
+    "caption": ""
+  },
+  {
+    "type": "p",
+    "html": "Before simplifying the flow, I looked outward."
+  },
+  {
+    "type": "p",
+    "html": "I studied other scripture apps made for <em>Ramayana</em>, <em>Quran</em>, and <em>Bible </em>and how they<em> </em>guided readers to their verses."
+  },
+  {
+    "type": "p",
+    "html": "Each had its own rhythm."
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/09.png",
+    "alt": "Comparison of scripture reading apps",
+    "caption": ""
+  },
+  {
+    "type": "p",
+    "html": "The <em>Quran</em> app offered direct chapter access, the <em>Bible</em> app balanced structure with speed, while older <em>Ramayana</em> apps focused on linear storytelling."
+  },
+  {
+    "type": "p",
+    "html": "I traced how each one reduced friction between <em>intent</em> and <em>reading</em>."
+  },
+  {
+    "type": "p",
+    "html": "I wanted Vedapath to feel effortless: direct, familiar, and fluid."
+  },
+  {
+    "type": "p",
+    "html": "That’s where the redesign began."
+  },
+  {
+    "type": "image",
+    "src": "/projects/vedapath/10.png",
+    "alt": "Redesigned scripture reading flow",
+    "caption": ""
+  },
+  {
+    "type": "p",
+    "html": "✅ Direct access to texts. Each scripture one tap away."
+  },
+  {
+    "type": "p",
+    "html": "✅ Continuous reading without leaving context."
+  },
+  {
+    "type": "p",
+    "html": "✅ Move across chapters effortlessly — structure that follows intent."
+  },
+  {
+    "type": "p",
+    "html": "Designed for everyday reading, not casual browsing. The flow between <em>shlokas</em> needed to be direct, useful, and effortless."
+  },
+  {
+    "type": "p",
+    "html": "<em>(Inspired by </em><a href=\"https://www.interaction-design.org/literature/topics/fitts-law?srsltid=AfmBOoo4whJ2lxe4KfJvi17Mztls-mckOJTde8yCne88CGw-D3pC6SEw\" target=\"_blank\" rel=\"noreferrer\"><em>Fitts’s Law</em></a><em>, </em><a href=\"https://www.nngroup.com/articles/recognition-and-recall/\" target=\"_blank\" rel=\"noreferrer\"><em>Recognition over Recall</em></a><em>, and </em><a href=\"https://www.interaction-design.org/literature/topics/progressive-disclosure\" target=\"_blank\" rel=\"noreferrer\"><em>Progressive Disclosure</em></a><em>)</em>"
+  },
+  {
+    "type": "h2",
+    "html": "Redesigned: Final Prototype"
+  },
+  {
+    "type": "p",
+    "html": "The final prototype brings both ideas together, a calmer home, and a smoother path to the <em>shloka.</em>"
+  },
+  {
+    "type": "p",
+    "html": "This is a short walkthrough of how Vedapath now feels to use"
+  }
+]

@@ -1,0 +1,10 @@
+(()=>{
+ const panel=document.querySelector('.bg-study-controls');
+ const names={original:'Original hanging',canopy:'Clouds & stars',storybook:'Pastel bubbles',watercoloursky:'Watercolour sky'};
+ const notes={original:'The existing nursery mobile, with gently swaying hanging shapes.',canopy:'Soft clouds, small stars and slow drifting motion.',storybook:'Pale overlapping bubbles with a quiet floating motion.',watercoloursky:'The original sage, lilac and peach gradients, with a slight, slow drift.'};
+ function select(id){if(!(id in names))return;document.body.dataset.study=id;panel.querySelectorAll('[data-study]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.study===id)));panel.querySelector('.bg-study-current').textContent=names[id];panel.querySelector('.bg-study-description').textContent=notes[id];try{localStorage.setItem('baby-airy-background-v3',id);}catch(_){}}
+ panel.addEventListener('click',event=>{const option=event.target.closest('[data-study]');if(option){document.body.classList.remove('study-paused');document.body.classList.add('study-motion-preview');panel.querySelector('.bg-study-pause').textContent='Pause motion';panel.querySelector('.bg-study-pause').setAttribute('aria-pressed','false');select(option.dataset.study);return;}if(event.target.closest('.bg-study-pause')){const paused=document.body.classList.toggle('study-paused');if(!paused)document.body.classList.add('study-motion-preview');const button=panel.querySelector('.bg-study-pause');button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));}});
+ let start='canopy';try{const saved=localStorage.getItem('baby-airy-background-v3');if(saved in names)start=saved;}catch(_){}select(start);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('study-paused');const button=panel.querySelector('.bg-study-pause');button.textContent='Play motion';button.setAttribute('aria-pressed','true');}
+ if(matchMedia('(max-width:1180px)').matches)panel.querySelector('details').open=false;
+})();

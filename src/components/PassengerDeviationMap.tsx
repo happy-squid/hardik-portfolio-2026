@@ -19,8 +19,9 @@ function FieldEvidenceFigure({ evidence, className = '' }: { evidence: FieldEvid
           width={evidence.width}
           height={evidence.height}
           loading="lazy"
-          className="aspect-[4/3] h-full w-full object-cover"
-          style={{ objectPosition: evidence.objectPosition }}
+          decoding="async"
+          className="h-auto w-full object-cover"
+          style={{ aspectRatio: evidence.src.includes("inter-terminal-transfer-clockwise") ? "3 / 4" : "4 / 3", objectPosition: evidence.objectPosition }}
         />
       </div>
       <figcaption className="mt-2 text-xs leading-relaxed text-neutral-400">{evidence.caption}</figcaption>
@@ -65,6 +66,7 @@ function PersonaProfile({ persona }: { persona: (typeof airportPersonas)[number]
           width={persona.image.width}
           height={persona.image.height}
           loading="lazy"
+          decoding="async"
           className="aspect-square w-28 rounded-xl object-cover sm:w-full"
         />
         <div>
@@ -100,7 +102,7 @@ function ExternalDependencyLayer() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ef8b7e]">Next layer · external dependencies</p>
           <p className="mt-1 text-base font-semibold text-white sm:text-lg">Reveal what passengers depend on when recovery is not coordinated</p>
         </div>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-600 text-xl text-white transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-600 text-xl text-white transition-transform group-open:rotate-45" aria-hidden="true"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg></span>
       </summary>
 
       <div className="border-t border-neutral-700 p-5">
@@ -154,9 +156,6 @@ export function PassengerDeviationMap() {
         <div className="max-w-[680px] lg:justify-self-end">
           <p className="text-base leading-relaxed text-neutral-600 sm:text-lg">
             I used the field map to keep the four-step journey visible, then layer the points where passengers need recovery before they can continue to boarding.
-          </p>
-          <p className="mt-3 text-xs leading-relaxed text-neutral-500">
-            Research-informed portfolio synthesis with field-observation images supplied by Hardik. Scenario logic is design intent unless linked to a thesis interface.
           </p>
         </div>
       </div>
@@ -271,9 +270,6 @@ export function PassengerDeviationMap() {
         </div>
       </div>
 
-      <p className="max-w-[820px] border-l-2 border-[#111] pl-5 text-base font-medium leading-relaxed text-neutral-800">
-        Product implication: the service layer should coordinate recovery first, expose its external dependencies, and only then introduce optional value. The interactive GenUI experience above demonstrates how that logic moves between passenger context, digital responses, physical surfaces, and a clear return to the journey.
-      </p>
     </section>
   );
 }

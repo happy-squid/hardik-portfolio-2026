@@ -8,26 +8,29 @@ import { CaseStudySection } from './CaseStudySection';
  */
 export function DesignDecisionCards({ data }: { data: DesignDecisionsSection }) {
   return (
-    <CaseStudySection id="design-decisions" heading={data.heading}>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {data.decisions.map((decision) => (
+    <CaseStudySection id="design-decisions" eyebrow="06 · Product judgement" heading={data.heading} prominent>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {data.decisions.map((decision, index) => (
           <article
             key={decision.title}
-            className="space-y-3 rounded-lg border border-neutral-200 p-5"
+            className="relative overflow-hidden rounded-[24px] border border-neutral-200 bg-white p-6 sm:p-8"
           >
-            <h3 className="text-base font-semibold text-[#111]">
+            <span aria-hidden="true" className="absolute right-5 top-3 text-6xl font-semibold tracking-[-0.06em] text-neutral-100">
+              0{index + 1}
+            </span>
+            <h3 className="relative max-w-[300px] text-xl font-semibold tracking-[-0.02em] text-[#111]">
               {decision.title}
             </h3>
-            <p className="text-sm leading-relaxed text-neutral-600">
-              <span className="font-medium text-neutral-500">Why. </span>
+            <p className="relative mt-6 text-sm leading-relaxed text-neutral-600">
+              <span className="font-semibold text-[#111]">Why. </span>
               {decision.why}
             </p>
-            <p className="text-sm leading-relaxed text-neutral-600">
-              <span className="font-medium text-neutral-500">Decision. </span>
+            <p className="relative mt-3 text-sm leading-relaxed text-neutral-600">
+              <span className="font-semibold text-[#111]">Decision. </span>
               {decision.decision}
             </p>
-            <p className="text-sm leading-relaxed text-neutral-600">
-              <span className="font-medium text-neutral-500">Tradeoff. </span>
+            <p className="relative mt-3 border-t border-neutral-200 pt-3 text-sm leading-relaxed text-neutral-600">
+              <span className="font-semibold text-[#111]">Tradeoff. </span>
               {decision.tradeoff}
             </p>
           </article>

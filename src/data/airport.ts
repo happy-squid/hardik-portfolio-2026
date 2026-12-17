@@ -140,7 +140,7 @@ export const airportProject: AirportProjectData = {
   valueAdded: {
     label: 'Design objective',
     statement:
-      'Turn fragmented airport signals into one relevant action—and return the passenger to a clear next step toward boarding.',
+      'Turn fragmented airport signals into one relevant action and return the passenger to a clear next step toward boarding.',
   },
 
   hero: {
@@ -153,8 +153,8 @@ export const airportProject: AirportProjectData = {
     heading: 'Designing my layer of a team system',
     body: 'This thesis explored autonomous mobility in airport public-access spaces. The broader system included multiple AMR vehicle concepts developed across the team. My individual focus was the passenger-facing service layer: the GenUI cards, kiosks, vehicle screens, and guidance touchpoints that help passengers understand and use the system.',
     media: {
-      src: '/projects/airport-amr/context/context-amr-fleet-overview.png',
-      alt: 'A Group Pod, Personal Pod, and luggage-assistance concept shown together outside an airport terminal.',
+      src: '/projects/airport-amr/context/context-amr-fleet-measured.png',
+      alt: 'Dimensioned team concept render of airport mobility vehicles and a passenger kiosk outside a terminal.',
       caption:
         'Group project context — three AMR vehicle concepts developed by the team. My individual contribution: the GenUI cards, kiosk interactions, and vehicle screen interfaces passengers use.',
     },

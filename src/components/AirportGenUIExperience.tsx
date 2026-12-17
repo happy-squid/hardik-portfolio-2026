@@ -167,13 +167,10 @@ export function AirportGenUIExperience() {
           ))}
         </div>
 
-        <button type="button" onClick={() => scrollToPath(activePathIndex - 1)} disabled={activePathIndex === 0} aria-label="Previous GenUI path" className="absolute left-2 top-[310px] z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#4B5563] bg-[#0A0A0A] text-white shadow-xl transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] disabled:pointer-events-none disabled:opacity-0 min-[480px]:top-[220px] sm:left-3 lg:top-1/2"><ArrowIcon direction="left" /></button>
-        <button type="button" onClick={() => scrollToPath(activePathIndex + 1)} disabled={activePathIndex === paths.length - 1} aria-label="Next GenUI path" className="absolute right-2 top-[310px] z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#4B5563] bg-[#0A0A0A] text-white shadow-xl transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] disabled:pointer-events-none disabled:opacity-0 min-[480px]:top-[220px] sm:right-3 lg:top-1/2"><ArrowIcon direction="right" /></button>
+        <button type="button" onClick={() => scrollToPath(activePathIndex - 1)} disabled={activePathIndex === 0} aria-label="Previous GenUI path" className="absolute left-2 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#4B5563] bg-[#0A0A0A] text-white shadow-xl transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] disabled:pointer-events-none disabled:opacity-0 sm:left-3"><ArrowIcon direction="left" /></button>
+        <button type="button" onClick={() => scrollToPath(activePathIndex + 1)} disabled={activePathIndex === paths.length - 1} aria-label="Next GenUI path" className="absolute right-2 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#4B5563] bg-[#0A0A0A] text-white shadow-xl transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] disabled:pointer-events-none disabled:opacity-0 sm:right-3"><ArrowIcon direction="right" /></button>
       </div>
 
-      <p className="text-xs leading-relaxed text-neutral-500">
-        Twelve original thesis states are rebuilt interactively. Flight details and pickup matching are labelled new portfolio completion steps; the Group Pod continuation is a labelled completion variant. Media crops preserve original map, vehicle, venue and product evidence. Scenario values and integrations remain design assumptions rather than deployment claims.
-      </p>
     </section>
   );
 }

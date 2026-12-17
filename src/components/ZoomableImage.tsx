@@ -97,6 +97,7 @@ export function ZoomableImage({
           src={src}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
           className={['mx-auto h-auto w-full', fitClass, maxHeightClass ?? ''].join(' ')}
         />
         {showHint && (
@@ -238,6 +239,7 @@ function ZoomDialog({ src, alt, onClose }: ZoomDialogProps) {
             src={src}
             alt={alt}
             draggable={false}
+            decoding="async"
             className="max-h-[92vh] max-w-[92vw] object-contain select-none"
           />
         </TransformComponent>

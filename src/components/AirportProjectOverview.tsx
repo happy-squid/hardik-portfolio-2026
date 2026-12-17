@@ -6,10 +6,10 @@ const QUICK_READ_STOPS = [
   ['Deviation map', '#passenger-deviation-map'],
   ['Personalised screens', '#personalised-screens'],
   ['Business evaluation', '#business-evaluation'],
-  ['Dependencies', '#system-dependencies'],
   ['Physical concepts', '#physical-product-interfaces'],
   ['Research', '#research-library'],
   ['Validation and limits', '#validation-roadmap'],
+  ['Reflection', '#project-reflection'],
 ] as const;
 
 export function AirportProjectOverview({ project }: { project: AirportProjectData }) {
@@ -26,7 +26,7 @@ export function AirportProjectOverview({ project }: { project: AirportProjectDat
         <div className="bg-white p-5 sm:p-6">
           <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">Problem</dt>
           <dd className="mt-3 text-sm leading-relaxed text-neutral-700">
-            Passengers assemble next steps from boards, signs, staff and apps—especially when plans change.
+            Passengers assemble next steps from boards, signs, staff and apps, especially when plans change.
           </dd>
         </div>
         <div className="bg-white p-5 sm:p-6">
@@ -39,9 +39,9 @@ export function AirportProjectOverview({ project }: { project: AirportProjectDat
             GenUI direction, service architecture, interface hierarchy, kiosk and vehicle-screen interaction design.
           </dd>
         </div>
-        <div className="bg-[#111] p-5 text-white sm:p-6">
-          <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400">Design objective</dt>
-          <dd className="mt-3 text-sm leading-relaxed text-neutral-100">{project.valueAdded.statement}</dd>
+        <div className="bg-white p-5 sm:p-6">
+          <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">Design objective</dt>
+          <dd className="mt-3 text-sm leading-relaxed text-neutral-700">{project.valueAdded.statement}</dd>
         </div>
       </dl>
 
@@ -74,9 +74,6 @@ export function AirportProjectOverview({ project }: { project: AirportProjectDat
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">Collaboration boundary</p>
             <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em]">Passenger experience inside a team mobility system</h3>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">{project.collaborationNote}</p>
-            <p className="mt-5 border-t border-neutral-300 pt-4 text-xs leading-relaxed text-neutral-500">
-              Vehicle bodies and physical models are team context. Screen integration was collaborative.
-            </p>
           </div>
         </div>
       )}

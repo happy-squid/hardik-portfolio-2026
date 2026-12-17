@@ -37,7 +37,7 @@ export interface ValueOpportunity {
 }
 
 export interface AirportPersona {
-  id: 'primary' | 'older-adult' | 'woman-traveller';
+  id: 'primary' | 'older-adult';
   label: string;
   title: string;
   image: {
@@ -82,12 +82,10 @@ export const airportPersonas: readonly AirportPersona[] = [
     label: 'Secondary but essential · research-informed',
     title: 'Older adult traveller',
     image: {
-      src: '/projects/airport-amr/research/older-adult-persona.webp',
-      alt: 'Illustrative portrait of an older Indian man with a mustache and greying hair.',
-      width: 360,
-      height: 540,
-      sourceUrl: 'https://unsplash.com/photos/an-older-man-with-a-mustache-and-graying-hair-fgIucz3S-jc',
-      sourceLabel: 'Unsplash · Amit Kumar',
+      src: '/projects/airport-amr/research/older-adult-supplied.webp',
+      alt: 'Supplied illustrative portrait of an older man with grey hair wearing a blazer.',
+      width: 600,
+      height: 900,
     },
     details: [
       ['Age focus', '60+'],
@@ -99,28 +97,7 @@ export const airportPersonas: readonly AirportPersona[] = [
     researchUrl: 'https://extranet.who.int/agefriendlyworld/age-friendly-practices/transportation/',
     researchLabel: 'WHO age-friendly transport guidance',
   },
-  {
-    id: 'woman-traveller',
-    label: 'Secondary but essential · research-informed',
-    title: 'Woman traveller',
-    image: {
-      src: '/projects/airport-amr/research/woman-traveller-persona.webp',
-      alt: 'Illustrative portrait of a young Asian woman in casual clothing.',
-      width: 360,
-      height: 540,
-      sourceUrl: 'https://unsplash.com/photos/a-young-asian-woman-posing-for-a-picture-_6274ybW9Gg',
-      sourceLabel: 'Unsplash · simas Mo',
-    },
-    details: [
-      ['Journey context', 'Plans the airport approach, transfer, and exit as one connected trip'],
-      ['Research signal', 'Safety shapes route and transfer decisions, not only time or cost'],
-      ['Design focus', 'Verified pickup, visible help, and a clear location-aware next step'],
-    ],
-    rationaleLabel: 'Research basis',
-    rationale: 'A 2024 Delhi study examined 45 whole public-transport journeys and found women across income groups continually adjusted journeys for personal safety.',
-    researchUrl: 'https://www.sciencedirect.com/science/article/pii/S1077291X24000262',
-    researchLabel: '2024 Delhi whole-journey study',
-  },
+
 ];
 
 export const passengerDeviations: PassengerDeviation[] = [
@@ -152,11 +129,11 @@ export const passengerDeviations: PassengerDeviation[] = [
     response: 'Surface the verified shuttle stop, next service, and adjusted time to security in one recovery step.',
     returnTo: 'Passenger entry at the correct terminal.',
     fieldEvidence: {
-      src: '/projects/airport-amr/research/inter-terminal-transfer.webp',
+      src: '/projects/airport-amr/research/inter-terminal-transfer-clockwise.png',
       alt: 'Inter-terminal shuttle bus at a marked airport shuttle stop with service displays.',
       caption: 'Field observation · inter-terminal shuttle stop and service information.',
-      width: 1400,
-      height: 1050,
+      width: 1050,
+      height: 1400,
       objectPosition: 'center 48%',
     },
   },

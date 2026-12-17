@@ -3,7 +3,7 @@ import { validationRoadmap } from '../data/airportCaseStudySections';
 export function VisualValidationRoadmap() {
   return (
     <section id="validation-roadmap" aria-labelledby="validation-roadmap-heading" className="overflow-hidden rounded-[28px] bg-[#111] px-6 py-8 text-white sm:px-10 sm:py-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400">08 · Visual validation roadmap</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400">07 · Visual validation roadmap</p>
       <div className="mt-3 grid gap-8 lg:grid-cols-[0.62fr_1.38fr]">
         <div>
           <h2 id="validation-roadmap-heading" className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">

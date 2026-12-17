@@ -6,10 +6,10 @@ import { AirportGenUIExperience } from '../components/AirportGenUIExperience';
 import { PassengerDeviationMap } from '../components/PassengerDeviationMap';
 import { AirportPersonalisedScreens } from '../components/AirportPersonalisedScreens';
 import { BusinessEvaluationFramework } from '../components/BusinessEvaluationFramework';
-import { SystemDependenciesSection } from '../components/SystemDependenciesSection';
 import { PhysicalAutonomousProductGallery } from '../components/PhysicalAutonomousProductGallery';
 import { ResearchLibrary } from '../components/ResearchLibrary';
 import { VisualValidationRoadmap } from '../components/VisualValidationRoadmap';
+import { ProjectReflectionSection } from '../components/ProjectReflectionSection';
 import { ProjectFooterNav } from '../components/ProjectFooterNav';
 import { airportProject } from '../data/airport';
 
@@ -38,13 +38,13 @@ export function AirportProject() {
 
           <BusinessEvaluationFramework />
 
-          <SystemDependenciesSection />
-
           <PhysicalAutonomousProductGallery />
 
           <ResearchLibrary />
 
           <VisualValidationRoadmap />
+
+          <ProjectReflectionSection />
 
           <ProjectFooterNav
             email="hardikmonga311@gmail.com"

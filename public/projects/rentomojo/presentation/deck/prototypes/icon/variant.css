@@ -1,0 +1,16 @@
+/* Compatible line geometry keeps the icon visible through the entire morph. */
+.catalogue .pill-row .pill[data-go="baby"]{transform-origin:center}
+.catalogue .pill-row .baby-stroller-morph{width:16px;height:16px;flex:0 0 16px;overflow:visible;transform-origin:center}
+
+.baby-icon-transition{display:inline-grid;grid-template-columns:16px;grid-template-rows:16px;flex:0 0 16px;width:16px;height:16px;align-items:center;justify-items:center}.baby-icon-transition>.rm-icon{grid-column:1;grid-row:1;width:16px;height:16px}
+.icon-transition-controls{width:215px;flex-shrink:0;align-self:center;color:#46514c;font:12px Arial,sans-serif}.icon-transition-controls details{background:#fff;border:1px solid #dce2df;border-radius:12px;box-shadow:0 6px 22px #24362b08;overflow:hidden}.icon-transition-controls summary{padding:14px;cursor:pointer;font-size:12px;font-weight:700}.icon-current-style{display:block;margin:6px 0 0 14px;font-size:10px;font-weight:400;color:#7c8580}.icon-control-body{padding:0 12px 14px}.icon-style-options{display:grid;gap:7px}.icon-style-options button{width:100%;min-height:38px;text-align:left;padding:9px;border:1px solid #e0e5e2;border-radius:7px;background:#fff;font-size:11px}.icon-style-options button[aria-pressed="true"]{background:#f0f5f1;border-color:#a8bbb0;font-weight:700}.icon-style-description,.icon-control-hint{font-size:10px;color:#7f8882;line-height:1.6;margin:12px 0}.icon-replay{border:1px solid #bbc9c0;border-radius:7px;padding:9px 12px;width:100%;background:#f6f9f7;font-size:11px}.icon-transition-controls button:disabled{opacity:.5;cursor:wait}.icon-control-hint{margin-bottom:0}
+@media(max-width:1180px){.icon-transition-controls{position:fixed;bottom:12px;left:12px;z-index:30;width:215px}.icon-transition-controls details{box-shadow:0 4px 20px #0002}.icon-transition-controls summary{padding:10px 12px}.icon-current-style{display:inline;margin-left:6px}}
+
+/* Confine the sliding icons to their own slot, clear of the label. */
+.stroller-slide-stage{overflow:hidden;isolation:isolate}.stroller-slide-stage>.rm-icon{transform-origin:50% 70%}
+
+/* Quiet label-only feedback. The stroller pivots around its front wheel as it brakes. */
+.baby-pill-label{white-space:nowrap}.stroller-slide-stage{overflow:visible;clip-path:inset(-3px -2px)}.stroller-slide-stage>.rm-icon{transform-origin:65% 84%}
+
+/* Staggered letter hops preserve the label’s position and button outline. */
+.baby-letter{display:inline-block;transform-origin:50% 90%;color:inherit}.baby-pill-label{line-height:1.3}

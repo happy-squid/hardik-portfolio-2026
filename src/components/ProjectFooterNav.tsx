@@ -1,5 +1,7 @@
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading } from './Layout';
+import { ProjectFooterPreviewContext } from './ProjectFooterPreviewContext';
 
 interface ProjectFooterNavProps {
   /** Contact email used for the primary "Email me" CTA. */
@@ -37,6 +39,9 @@ export function ProjectFooterNav({
   heading = DEFAULT_HEADING,
   body = DEFAULT_BODY,
 }: ProjectFooterNavProps) {
+  const renderPreview = useContext(ProjectFooterPreviewContext);
+  if (renderPreview) return renderPreview({ href: otherProjectHref, title: otherProjectTitle });
+
   return (
     <footer
       aria-labelledby="project-footer-heading"

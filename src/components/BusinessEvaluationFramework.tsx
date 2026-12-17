@@ -1,4 +1,24 @@
 import { businessEvaluation } from '../data/airportCaseStudySections';
+import { ZoomableImage } from './ZoomableImage';
+
+function EvidenceArtifact({ artifact }: { artifact: NonNullable<(typeof businessEvaluation)[number]['artifact']> }) {
+  return (
+    <section aria-label={`${artifact.title} evidence`} className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+      <div className="p-4 sm:p-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">{artifact.sourceLabel}</p>
+        <h4 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-[#111]">{artifact.title}</h4>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600">{artifact.caption}</p>
+      </div>
+      <ZoomableImage
+        src={artifact.src}
+        alt={artifact.alt}
+        className="border-t border-neutral-200 p-3 sm:p-4"
+        maxHeightClass="max-h-[620px]"
+        zoomHint="Open full evidence image"
+      />
+    </section>
+  );
+}
 
 export function BusinessEvaluationFramework() {
   return (
@@ -26,6 +46,7 @@ export function BusinessEvaluationFramework() {
               <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Hypothesis</p><p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.hypothesis}</p></div>
               <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Signals to measure</p><p className="mt-2 text-sm leading-relaxed text-neutral-600">{item.signals}</p></div>
               <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Guardrail</p><p className="mt-2 text-sm leading-relaxed text-neutral-600">{item.guardrail}</p></div>
+              {item.artifact && <EvidenceArtifact artifact={item.artifact} />}
             </div>
           </details>
         ))}
@@ -38,10 +59,13 @@ export function BusinessEvaluationFramework() {
               <span className="text-xs font-semibold text-neutral-500">0{index + 1}</span>
               <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em]">{item.lens}</h3>
             </div>
-            <div className="grid gap-5 md:grid-cols-3">
-              <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Hypothesis</p><p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.hypothesis}</p></div>
-              <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Signals to measure</p><p className="mt-2 text-sm leading-relaxed text-neutral-600">{item.signals}</p></div>
-              <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Guardrail</p><p className="mt-2 text-sm leading-relaxed text-neutral-600">{item.guardrail}</p></div>
+            <div className="space-y-5">
+              <div className="grid gap-5 md:grid-cols-3">
+                <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Hypothesis</p><p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.hypothesis}</p></div>
+                <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Signals to measure</p><p className="mt-2 text-sm leading-relaxed text-neutral-600">{item.signals}</p></div>
+                <div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-neutral-600">Guardrail</p><p className="mt-2 text-sm leading-relaxed text-neutral-600">{item.guardrail}</p></div>
+              </div>
+              {item.artifact && <EvidenceArtifact artifact={item.artifact} />}
             </div>
           </article>
         ))}

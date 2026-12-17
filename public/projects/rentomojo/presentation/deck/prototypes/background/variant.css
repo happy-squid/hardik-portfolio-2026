@@ -1,0 +1,68 @@
+/* D: gentle mobile movement inside the baseline menu's existing space. */
+.catalogue .subcats{position:relative;isolation:isolate;background:linear-gradient(180deg,#fff8ef 0%,#fcfaf4 65%,#fff 100%)}
+.catalogue .subcats .subcat{z-index:1}
+.subcategory-hanging-art{position:absolute;right:6px;top:0;width:48%;height:100%;max-height:108px;pointer-events:none;z-index:0;opacity:.8}
+.hanging-moon,.hanging-star,.hanging-rainbow{transform-box:view-box;animation:mobile-sway 5.8s ease-in-out infinite alternate}
+.hanging-moon{transform-origin:30px 0;animation-duration:5.8s;animation-delay:-1.2s}
+.hanging-star{transform-origin:97px 0;animation-duration:6.6s;animation-delay:-3.8s;animation-direction:alternate-reverse}
+.hanging-rainbow{transform-origin:160px 0;animation-duration:5.2s;animation-delay:-2.4s}
+.hanging-sparkle{animation:mobile-twinkle 5.6s ease-in-out infinite}
+@keyframes mobile-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes mobile-twinkle{0%,100%{opacity:.5}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){body:not(.study-motion-preview) .subcategory-hanging-art *{animation-play-state:paused!important}}
+
+/* Airborne and top-anchored studies span the full subcategory menu. */
+.background-study{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+body[data-study="canopy"] .study-canopy,body[data-study="storybook"] .study-storybook,body[data-study="watercoloursky"] .study-watercoloursky{display:block}
+body[data-study]:not([data-study="original"]) .subcategory-hanging-art{display:none}
+body[data-study="canopy"] .catalogue .subcats{background:linear-gradient(#fffaf3,#fffdf9 72%,#fff)}
+body[data-study="storybook"] .catalogue .subcats{background:linear-gradient(#fafbf7,#fdfefa 72%,#fff)}
+body[data-study="watercoloursky"] .catalogue .subcats{background:linear-gradient(#fcfafb,#fff 92%)}
+.catalogue .subcats{overflow:hidden}
+.canopy-fringe{transform-box:view-box;transform-origin:50% 0;animation:canopy-ripple 8s ease-in-out infinite alternate}
+.sky-cloud-left{animation:air-drift 12s ease-in-out infinite alternate}.sky-cloud-right{animation:air-drift 14s ease-in-out infinite alternate-reverse;animation-delay:-5s}.sky-plane{animation:plane-float 10s ease-in-out infinite alternate}.sky-spark{animation:air-glimmer 8s ease-in-out infinite}
+.wash-a{animation:air-drift 15s ease-in-out infinite alternate}.wash-b{animation:air-drift 17s ease-in-out infinite alternate-reverse;animation-delay:-7s}.wash-sparks{animation:air-glimmer 11s ease-in-out infinite}
+@keyframes canopy-ripple{from{transform:scaleY(.96)}to{transform:scaleY(1.04)}}
+@keyframes air-drift{from{transform:translate(-1px,0)}to{transform:translate(2px,-1px)}}
+@keyframes plane-float{from{transform:translate(-1px,1px)}to{transform:translate(2px,-2px)}}
+@keyframes air-glimmer{0%,100%{opacity:.4}50%{opacity:.7}}
+body.study-paused .background-study *,body.study-paused .subcategory-hanging-art *{animation-play-state:paused!important}
+.bg-study-controls{width:215px;flex-shrink:0;align-self:center;font-family:Arial,sans-serif;color:#46514c;font-size:12px}.bg-study-controls details{background:#fff;border:1px solid #dce2df;border-radius:12px;box-shadow:0 6px 22px #24362b08;overflow:hidden}.bg-study-controls summary{padding:14px;cursor:pointer;font-weight:700;font-size:12px}.bg-study-current{display:block;font-size:10px;font-weight:400;color:#7c8580;margin:6px 0 0 14px}.bg-study-body{padding:0 12px 14px}.bg-study-caption{font-size:9px;letter-spacing:1px;color:#939a95;margin:0 0 10px}.bg-study-options{display:grid;gap:6px}.bg-study-options button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:8px;border:1px solid #e4e8e5;background:#fff;border-radius:7px;text-align:left;font-size:11px}.bg-study-options button[aria-pressed="true"]{background:#f0f5f1;border-color:#a8bbb0;font-weight:700}.study-swatch{width:17px;height:17px;flex-shrink:0;border-radius:50%;border:1px solid #00000008}.swatch-original{background:linear-gradient(135deg,#eee1b3,#c5d6cc)}.swatch-canopy{background:repeating-linear-gradient(145deg,#e8e5d8 0 4px,#fffdf5 4px 8px,#b7c9b5 8px 10px)}.swatch-storybook{background:repeating-linear-gradient(90deg,#dfe7dd 0 1px,#f9faf5 1px 5px)}.swatch-watercoloursky{background:linear-gradient(120deg,#d4e2d7,#e3d9ec,#f0dfca)}.bg-study-description{font-size:10px;line-height:1.6;color:#818983;margin:12px 0}.bg-study-pause{font-size:11px;text-decoration:underline;text-underline-offset:3px;padding:2px 0;color:#5b6e60}
+@media(max-width:1180px){.bg-study-controls{position:fixed;left:12px;bottom:12px;z-index:30;width:215px}.bg-study-controls details{box-shadow:0 4px 20px #0002}.bg-study-controls summary{padding:10px 12px}.bg-study-current{display:inline;margin-left:6px}}
+@media(prefers-reduced-motion:reduce){body:not(.study-motion-preview) .background-study *{animation-play-state:paused!important}}
+
+.crayon-air-doodles{animation:air-glimmer 10s ease-in-out infinite}
+
+
+
+
+/* Simple nursery motifs. */
+.simple-cloud-a,.simple-cloud-b{animation:air-drift 12s ease-in-out infinite alternate}.simple-cloud-b{animation-delay:-5s;animation-direction:alternate-reverse}.simple-stars{animation:air-glimmer 10s ease-in-out infinite}.simple-bubble-a,.simple-bubble-b,.simple-bubble-c{animation:simple-float 12s ease-in-out infinite alternate}.simple-bubble-b{animation-duration:15s;animation-delay:-6s;animation-direction:alternate-reverse}.simple-bubble-c{animation-duration:10s;animation-delay:-3s}
+@keyframes simple-float{from{transform:translateY(1px)}to{transform:translateY(-2px)}}
+
+/* Readable, continuous motion for all three selectable backgrounds. */
+.simple-cloud-a{animation:cloud-sailing 7s ease-in-out infinite alternate;animation-delay:-2s}.simple-cloud-b{animation:cloud-sailing 9s ease-in-out infinite alternate-reverse;animation-delay:-5s}.simple-stars{animation:star-shimmer 5s ease-in-out infinite}
+.wash-a,.wash-b{transform-box:fill-box;transform-origin:center;animation:watercolour-flow 8s ease-in-out infinite alternate}.wash-a{animation-delay:-3s}.wash-b{animation-duration:11s;animation-delay:-6s;animation-direction:alternate-reverse}.wash-sparks{animation:star-shimmer 6s ease-in-out infinite;animation-delay:-2s}
+.simple-bubble-a{animation:bubble-buoyancy 7s ease-in-out infinite alternate;animation-delay:-2s}.simple-bubble-b{animation:bubble-buoyancy 9s ease-in-out infinite alternate-reverse;animation-delay:-5s}.simple-bubble-c{animation:bubble-buoyancy 6s ease-in-out infinite alternate;animation-delay:-4s}
+@keyframes cloud-sailing{from{transform:translate(-3px,1px)}to{transform:translate(3px,-2px)}}
+@keyframes star-shimmer{0%,100%{opacity:.45}50%{opacity:.9}}
+@keyframes watercolour-flow{from{transform:translate(-3px,1px) scale(.99);opacity:.8}to{transform:translate(3px,-2px) scale(1.04);opacity:1}}
+@keyframes bubble-buoyancy{from{transform:translate(-2px,3px)}to{transform:translate(2px,-3px)}}
+
+/* Visible motion preview; overrides the baseline's global animation:none rule. */
+body.study-motion-preview .simple-cloud-a{animation:cloud-sailing 4.8s ease-in-out -1s infinite alternate!important}
+body.study-motion-preview .simple-cloud-b{animation:cloud-sailing 6.2s ease-in-out -3s infinite alternate-reverse!important}
+body.study-motion-preview .simple-stars{animation:star-shimmer 3.5s ease-in-out infinite!important}
+body.study-motion-preview .simple-bubble-a{animation:bubble-buoyancy 4.5s ease-in-out -1s infinite alternate!important}
+body.study-motion-preview .simple-bubble-b{animation:bubble-buoyancy 6s ease-in-out -3s infinite alternate-reverse!important}
+body.study-motion-preview .simple-bubble-c{animation:bubble-buoyancy 3.8s ease-in-out -2s infinite alternate!important}
+@keyframes cloud-sailing{from{transform:translate(-10px,2px)}to{transform:translate(10px,-3px)}}
+@keyframes bubble-buoyancy{from{transform:translate(-5px,7px)}to{transform:translate(5px,-7px)}}
+body.study-motion-preview.study-paused .background-study *,body.study-motion-preview.study-paused .subcategory-hanging-art *{animation-play-state:paused!important}
+
+
+/* Original watercolour appearance; slight gradient movement only. */
+.wash-a,.wash-b{transform-box:fill-box;transform-origin:center;animation:watercolour-nudge 10s ease-in-out infinite alternate}.wash-b{animation-duration:13s;animation-delay:-5s;animation-direction:alternate-reverse}.wash-sparks{animation:none;opacity:.5}
+body.study-motion-preview .wash-a{animation:watercolour-nudge 10s ease-in-out infinite alternate!important}body.study-motion-preview .wash-b{animation:watercolour-nudge 13s ease-in-out -5s infinite alternate-reverse!important}
+@keyframes watercolour-nudge{from{transform:translate(-2px,0)}to{transform:translate(2px,-1px)}}
+body.study-motion-preview.study-paused .wash-a,body.study-motion-preview.study-paused .wash-b{animation-play-state:paused!important}

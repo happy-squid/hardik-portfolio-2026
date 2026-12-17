@@ -9,6 +9,8 @@ interface CaseStudySectionProps {
   lead?: ReactNode;
   children: ReactNode;
   className?: string;
+  eyebrow?: string;
+  prominent?: boolean;
 }
 
 /**
@@ -23,22 +25,34 @@ export function CaseStudySection({
   lead,
   children,
   className,
+  eyebrow,
+  prominent = false,
 }: CaseStudySectionProps) {
   const headingId = `${id}-heading`;
   return (
     <section
+      id={id}
       aria-labelledby={headingId}
-      className={['space-y-8', className ?? ''].join(' ')}
+      className={['scroll-mt-6 space-y-8 sm:space-y-10', className ?? ''].join(' ')}
     >
       <Reading>
+        {eyebrow && (
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">
+            {eyebrow}
+          </p>
+        )}
         <h2
           id={headingId}
-          className="text-xl font-semibold text-[#111] sm:text-2xl"
+          className={
+            prominent
+              ? 'text-3xl font-semibold tracking-[-0.03em] text-[#111] sm:text-4xl'
+              : 'text-xl font-semibold text-[#111] sm:text-2xl'
+          }
         >
           {heading}
         </h2>
         {lead && (
-          <p className="mt-4 text-base leading-relaxed text-neutral-600">
+          <p className={prominent ? 'mt-5 text-lg leading-relaxed text-neutral-600' : 'mt-4 text-base leading-relaxed text-neutral-600'}>
             {lead}
           </p>
         )}

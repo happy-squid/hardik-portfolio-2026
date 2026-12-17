@@ -170,7 +170,7 @@ export function PhysicalAutonomousProductGallery() {
     <section id="physical-product-interfaces" aria-labelledby="physical-product-interfaces-heading" className="space-y-8 sm:space-y-10">
       <div className="grid gap-5 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600">06 · Physical autonomous product concepts</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600">05 · Physical autonomous product concepts</p>
           <h2 id="physical-product-interfaces-heading" className="mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Interfaces across three autonomous products</h2>
         </div>
         <p className="max-w-[660px] text-base leading-relaxed text-neutral-600 sm:text-lg lg:justify-self-end">I designed the screen experiences for three physical mobility concepts, extending the passenger journey from terminal pickup through boarding, shared travel and individual assistance.</p>

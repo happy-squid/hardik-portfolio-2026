@@ -4,6 +4,7 @@ import { FeaturedProjectCard } from '../components/FeaturedProjectCard';
 import { CapabilityGrid } from '../components/CapabilityGrid';
 import { ToolStrip } from '../components/ToolStrip';
 import { ContactSection } from '../components/ContactSection';
+import { ScrollAwareHeader } from '../components/ScrollAwareHeader';
 import { homePageData } from '../data/home';
 
 /**
@@ -17,11 +18,15 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#111]">
-      <header className="border-b border-neutral-200 py-4">
+      <ScrollAwareHeader className="border-b border-neutral-200 bg-white/95 py-4 backdrop-blur-sm">
         <Container>
           <nav aria-label="Primary" className="flex items-center justify-between gap-4">
-            <a href="#top" aria-label="Go to homepage">
-              <img src="/logo.png" alt="Hardik Monga" className="h-5 w-auto" />
+            <a
+              href="/"
+              aria-label="Refresh homepage"
+              className="inline-flex min-h-11 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
+            >
+              <img src="/logo.png" alt="Hardik Monga" decoding="async" className="h-5 w-auto" />
             </a>
             <ul className="flex items-center gap-5 text-sm text-neutral-600">
               <li>
@@ -40,16 +45,17 @@ export function HomePage() {
                   Contact
                 </a>
               </li>
+              {data.resumeUrl && <li><a href={data.resumeUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm hover:text-neutral-900 focus-visible:outline focus-visible:outline-2">Resume</a></li>}
             </ul>
           </nav>
         </Container>
-      </header>
+      </ScrollAwareHeader>
 
       <main id="top">
         <Container>
           <div className="space-y-16 py-10 sm:space-y-20 sm:py-14 lg:py-16">
             {/* Hero */}
-            <HomeHero hero={data.hero} resumeUrl={data.resumeUrl} />
+            <HomeHero name={data.name} hero={data.hero} resumeUrl={data.resumeUrl} />
 
             {/* Featured work */}
             <section id="work" aria-labelledby="work-heading" className="space-y-6">
@@ -61,7 +67,7 @@ export function HomePage() {
               </h2>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {data.featuredProjects.map((project) => (
-                  <FeaturedProjectCard key={project.href} project={project} />
+                  <FeaturedProjectCard key={project.href ?? project.title} project={project} />
                 ))}
               </div>
             </section>

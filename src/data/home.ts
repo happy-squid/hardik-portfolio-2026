@@ -1,3 +1,5 @@
+import { airportTags, zomatoTags, vedapathTags } from './projectTags';
+import { rentomojoProject } from './rentomojo';
 // Homepage data for the V1 portfolio landing page.
 //
 // Contact links (email, LinkedIn, resume) and writing links are intentionally
@@ -6,13 +8,20 @@
 
 export interface FeaturedProject {
   title: string;
-  description: string;
-  tags: string[];
+  description?: string;
+  tags?: string[];
   /** Internal route handled by react-router. */
-  href: string;
-  thumbnail: { src: string; alt: string };
+  href?: string;
+  thumbnail: {
+    src?: string;
+    alt: string;
+    video?: string;
+    fit?: 'cover' | 'contain';
+  };
   /** One line on what this project proves to a hiring manager. */
-  proof: string;
+  proof?: string;
+  ribbon?: string;
+  invertContentOnHover?: boolean;
 }
 
 export interface Capability {
@@ -59,31 +68,55 @@ export const homePageData: HomePageData = {
   },
   featuredProjects: [
     {
-      title: 'Helping delivery partners find the right entrance after arrival',
-      description:
-        'A product design case study focused on last-hundred-meter delivery friction, community landmarks, and rider-facing UI decisions.',
-      tags: ['Product Design', 'UX Research', 'UI', 'Systems Mapping'],
-      href: '/projects/zomato-delivery',
-      thumbnail: {
-        src: '/projects/zomato/drivers-ill.png',
-        alt: 'Illustration of Zomato delivery riders coordinating over chat and a shared location pin to find the right entrance.',
-      },
-      proof:
-        'Shows how I identify a narrow workflow problem and translate it into a screen-level product response.',
-    },
-    {
       title: 'Passenger interaction layers for autonomous airport mobility',
       description:
         'A phygital interaction design thesis exploring GenUI cards, kiosks, and AMR screens across airport mobility touchpoints.',
-      tags: ['Interaction Design', 'Phygital UX', 'GenUI', 'Systems Thinking'],
+      tags: airportTags,
       href: '/projects/airport-amr',
+      ribbon: 'Client Collaboration',
       thumbnail: {
         src: '/projects/airport-amr/hero/hero-genui-system-overview.webp',
         alt: 'Passenger-service interface system showing flight, navigation, mobility, assistance, dining, shopping, and currency cards around a central phone.',
       },
       proof:
         'Shows how I design across phone, kiosk, vehicle interior, and exterior display surfaces.',
+    },    {
+      title: 'Helping delivery partners find the right entrance after arrival',
+      description:
+        'A product design case study focused on last-hundred-meter delivery friction, community landmarks, and rider-facing UI decisions.',
+      tags: zomatoTags,
+      href: '/projects/zomato-delivery',
+      thumbnail: {
+        src: '/projects/zomato/drivers-ill.png',
+        video: '/projects/zomato/cover-loop.mp4',
+        alt: 'Illustration of Zomato delivery riders coordinating over chat and a shared location pin to find the right entrance.',
+      },
+      proof:
+        'Shows how I identify a narrow workflow problem and translate it into a screen-level product response.',
     },
+    {
+      title: 'Vedapath Redesign: Navigating Hindu Scriptures in a Mobile App',
+      description: 'A mobile app redesign focused on a calmer homepage and a smoother path to reading each shloka.',
+      tags: vedapathTags,
+      href: '/projects/vedapath',
+      thumbnail: { src: '/projects/vedapath/01.png', alt: 'Vedapath redesign overview' },
+      proof: '',
+    },
+    rentomojoProject,
+    {
+      title: 'My other side',
+      description:
+        'A collection of photography, animation, graphic and brand design, and articles published on Medium.',
+      tags: ['Motion Design', 'Photography', 'Blog Writing'],
+      href: '/projects/my-other-side',
+      invertContentOnHover: true,
+      thumbnail: {
+        video: '/projects/my-other-side/am2.mp4',
+        alt: 'Looping preview for My other side',
+        fit: 'contain',
+      },
+    },
+
   ],
   capabilities: [
     {
@@ -110,11 +143,12 @@ export const homePageData: HomePageData = {
     'Illustrator',
     'Photoshop',
     'After Effects',
-    'React',
-    'TypeScript',
-    'Tailwind',
-    'Cursor',
     'ChatGPT',
+    'Miro',
+    'Figma Weave',
+    'Higgsfield',
+    'Gemini Omni',
+    'Codex',
   ],
   contact: {
     heading: "Let's talk about product and interaction design roles.",

@@ -77,24 +77,53 @@ export const surfaceGrammar = [
   },
 ] as const;
 
-export const businessEvaluation = [
+export interface BusinessEvaluationItem {
+  lens: string;
+  hypothesis: string;
+  signals: string;
+  guardrail: string;
+  artifact?: ResearchArtifact;
+}
+
+export const businessEvaluation: BusinessEvaluationItem[] = [
   {
     lens: 'Passenger value',
     hypothesis: 'A contextual next action reduces uncertainty when the expected journey changes.',
     signals: 'Noticeability, decision confidence, recovery time, wrong-turn or help-seeking events',
     guardrail: 'Do not trade speed for intrusive personalisation or inaccessible prompts.',
+    artifact: {
+      src: '/projects/airport-amr/research/business-evaluation/passenger-service-blueprint.png',
+      alt: 'Thesis service blueprint connecting the airport journey from taxi or metro through boarding with five passenger needs, frontstage touchpoints, backstage services and support systems.',
+      title: 'Secondary-service blueprint',
+      sourceLabel: 'Thesis service map · Historical framing',
+      caption: 'The blueprint links common secondary-service needs to visible touchpoints, backstage providers and the operating systems a coordinated response would depend on.',
+    },
   },
   {
     lens: 'Operational fit',
     hypothesis: 'A shared passenger-facing layer can make existing services easier to reach without replacing their operators.',
     signals: 'Handoff completion, stale-data incidents, dispatch exceptions, staff escalation load',
     guardrail: 'The interface must degrade safely when feeds, staff or fleet capacity are unavailable.',
+    artifact: {
+      src: '/projects/airport-amr/research/business-evaluation/operational-and-scaling-criteria.png',
+      alt: 'Thesis evaluation board outlining revenue uplift, operational efficiency and scalability criteria including passenger flow, staff dependency, maintenance and long-term feasibility.',
+      title: 'Operational and scaling criteria',
+      sourceLabel: 'Thesis evaluation board · Concept framing',
+      caption: 'This board broadens operational fit beyond the interface to cost, passenger flow, staff dependency, maintenance, sustainability and long-term feasibility.',
+    },
   },
   {
     lens: 'Commercial relevance',
     hypothesis: 'Time-aware discovery may help passengers use dwell time without obscuring boarding priority.',
     signals: 'Qualified service discovery, completed bookings, abandoned actions, return-to-gate success',
     guardrail: 'Commercial prompts cannot outrank flight, accessibility or recovery needs.',
+    artifact: {
+      src: '/projects/airport-amr/research/business-evaluation/dwell-time-commercial-hypothesis.png',
+      alt: 'Historical thesis board defining airport dwell time and relating a ten percent increase in dwell time to claimed retail and food-and-beverage revenue increases alongside concession charts.',
+      title: 'Dwell-time commercial hypothesis',
+      sourceLabel: 'Historical thesis board · Figures not independently reverified',
+      caption: 'The historical board framed dwell time as a commercial opportunity. Its percentages and concession data remain unverified and are shown only as hypothesis context.',
+    },
   },
 ] as const;
 
@@ -237,10 +266,47 @@ export const researchLibrary: ResearchRecord[] = [
   },
   {
     title: 'Interaction alternatives',
-    evidence: 'Environmental guidance, projection, AR/VR and architectural ideas were explored before the final direction.',
-    decision: 'Select GenUI for situational responses; carry environmental thinking into vehicle displays and physical touchpoints.',
-    limitation: 'Exploratory concepts are process evidence, not final validated solution components.',
-    sources: 'Environmental-guidance studies, sketches and proposal material',
+    evidence: 'Five ideation boards explored interactive pillars, responsive floor cues, tagged-luggage handling, projected wayfinding and movable telepresence before the final GenUI direction.',
+    decision: 'Use GenUI as the flexible response layer while carrying the alternatives’ strongest principles forward: guidance at the point of need, continuity across physical and digital touchpoints, and visible service status.',
+    limitation: 'These boards are exploratory process evidence. Their sensors, tracking, projection, robotics, integrations and impact statements were not technically implemented, operationally validated or passenger-tested.',
+    sources: 'Five supplied A2 ideation concept boards; embedded reference imagery and examples remain third-party context',
+    artifacts: [
+      {
+        src: '/projects/airport-amr/research/interaction-alternatives/interactive-pillars.png',
+        alt: 'Interactive Pillars concept board showing a passenger scanning a QR-enabled airport information pillar for personalised navigation and service access.',
+        title: 'Interactive pillars',
+        sourceLabel: 'A2 ideation · Shared physical touchpoint',
+        caption: 'A screen-enabled pillar turns passive signage into a shared entry point, then hands personalised directions and service access to the passenger’s phone.',
+      },
+      {
+        src: '/projects/airport-amr/research/interaction-alternatives/responsive-floor-service.png',
+        alt: 'Floor as a Service Enabler concept board showing a passenger standing on a responsive tile that communicates buggy availability and waiting time.',
+        title: 'Responsive floor service',
+        sourceLabel: 'A2 ideation · Environmental interface',
+        caption: 'Sensor-enabled tiles explore whether service availability and wait time could appear directly where a passenger requests assistance.',
+      },
+      {
+        src: '/projects/airport-amr/research/interaction-alternatives/tagged-luggage-service.png',
+        alt: 'Geotag and RFID luggage-service concept board showing a phone-controlled luggage AMR alongside AirTag, Bluetooth tracker and smart baggage references.',
+        title: 'Tagged luggage service',
+        sourceLabel: 'A2 ideation · Connected baggage',
+        caption: 'Passenger-shared tag location is used to imagine on-demand AMR pickup, storage and delivery across luggage touchpoints.',
+      },
+      {
+        src: '/projects/airport-amr/research/interaction-alternatives/floor-projection-wayfinding.png',
+        alt: 'Floor Projections for Wayfinding concept board showing projected directional paths, animation studies and an airport-light-projection research reference.',
+        title: 'Projected wayfinding',
+        sourceLabel: 'A2 ideation · Dynamic environmental guidance',
+        caption: 'Projected arrows and symbols explore route guidance that stays in the environment and could respond to changing terminal conditions.',
+      },
+      {
+        src: '/projects/airport-amr/research/interaction-alternatives/telepresence-assistance.png',
+        alt: 'Movable Telepresence Assistance concept board showing mobile screen robots supporting a passenger with a trolley and connecting airport services.',
+        title: 'Movable telepresence assistance',
+        sourceLabel: 'A2 ideation · Human assistance at distance',
+        caption: 'A mobile telepresence concept brings staff guidance, route visibility and service connections alongside a passenger moving through the terminal.',
+      },
+    ],
   },
   {
     title: 'Review evidence',
@@ -250,7 +316,7 @@ export const researchLibrary: ResearchRecord[] = [
     sources: 'Recorded project-truth review boundary and supplied team-working-session photo',
     artifacts: [
       {
-        src: '/projects/airport-amr/research/library/team-working-session.webp',
+        src: '/projects/airport-amr/research/library/team-working-session-clockwise.png',
         alt: 'Four team members gathered around a laptop and project materials during a studio working session.',
         title: 'Team working session',
         sourceLabel: 'Process photo · Supplied by Hardik',
@@ -258,7 +324,7 @@ export const researchLibrary: ResearchRecord[] = [
       },
     ],
   },
-] as const;
+];
 
 export const validationRoadmap = [
   {

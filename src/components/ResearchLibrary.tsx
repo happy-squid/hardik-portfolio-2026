@@ -70,7 +70,7 @@ export function ResearchLibrary() {
     <section id="research-library" aria-labelledby="research-library-heading" className="space-y-8 sm:space-y-10">
       <div className="grid gap-5 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600">07 · Expandable research synthesis</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600">06 · Expandable research synthesis</p>
           <h2 id="research-library-heading" className="mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
             Research logic stays available without overstating the evidence
           </h2>
@@ -82,7 +82,7 @@ export function ResearchLibrary() {
 
       <div className="divide-y divide-neutral-200 overflow-hidden rounded-[24px] border border-neutral-200 bg-white">
         {researchLibrary.map((item, index) => (
-          <details key={item.title} className="group">
+          <details key={item.title} className="group" open={index === 0}>
             <summary className="flex min-h-20 cursor-pointer list-none items-center justify-between gap-5 px-5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#111] sm:px-7">
               <span className="flex items-center gap-4"><span className="text-xs font-semibold text-neutral-500">0{index + 1}</span><span className="text-base font-semibold">{item.title}</span></span>
               <span aria-hidden="true" className="text-xl text-neutral-500 transition-transform group-open:rotate-45">+</span>
