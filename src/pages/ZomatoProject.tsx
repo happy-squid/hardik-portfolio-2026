@@ -40,7 +40,7 @@ export function ZomatoProject() {
             tags={zomatoTags}
             promise={project.promise}
             heroAlt={project.heroAlt}
-            heroVideo={project.heroVideo}
+            heroImage={project.heroImage}
           />
 
           {/* 2. Metadata grid */}

@@ -88,8 +88,7 @@ export const homePageData: HomePageData = {
       href: '/projects/zomato-delivery',
       thumbnail: {
         src: '/projects/zomato/drivers-ill.png',
-        video: '/projects/zomato/cover-loop.mp4',
-        alt: 'Illustration of Zomato delivery riders coordinating over chat and a shared location pin to find the right entrance.',
+        alt: 'Illustration of delivery partners coordinating over chat and a shared location pin.',
       },
       proof:
         'Shows how I identify a narrow workflow problem and translate it into a screen-level product response.',
@@ -102,7 +101,7 @@ export const homePageData: HomePageData = {
       thumbnail: { src: '/projects/vedapath/01.png', alt: 'Vedapath redesign overview' },
       proof: '',
     },
-    rentomojoProject,
+    ...(import.meta.env.DEV ? [rentomojoProject] : []),
     {
       title: 'My other side',
       description:

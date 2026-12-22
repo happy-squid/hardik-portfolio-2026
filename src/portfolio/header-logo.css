@@ -35,6 +35,7 @@
 .lab-identity .lh-layer { visibility: hidden; }
 
 @media (max-width: 760px) {
+  .lab-identity { justify-items: start; }
   .lab-identity .lh-art { width: 20px; height: 20px; }
 }
 

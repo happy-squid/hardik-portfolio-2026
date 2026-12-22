@@ -1,36 +1,56 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import type { ComponentType, LazyExoticComponent } from 'react';
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom';
-import { ScrollToTop } from '../components/ScrollToTop';
-import { FooterDesk } from './FooterDesk';
+import { ScrollToTop } from '../../src/components/ScrollToTop';
 import { HeaderLogo } from './HeaderLogo';
-import aboutPortrait from './media/about-portrait.jpg';
-import { ToolStrip } from '../components/ToolStrip';
-import { ProjectFooterPreviewContext, type ProjectFooterPreviewProps } from '../components/ProjectFooterPreviewContext';
-import { homePageData, type FeaturedProject } from '../data/home';
-import { AirportProject } from '../pages/AirportProject';
-import { NearViewportVideo } from '../components/NearViewportVideo';
-import { articles, photographyPlaceholders as photos, visualDesignImages, logoIdentityMedia, motionStudies } from './playData';
-import { RentomojoProject } from '../pages/RentomojoProject';
-import { VedapathProject } from '../pages/VedapathProject';
-import { ZomatoProject } from '../pages/ZomatoProject';
+import { ProjectFooterPreviewContext, type ProjectFooterPreviewProps } from '../../src/components/ProjectFooterPreviewContext';
+import { homePageData, type FeaturedProject } from '../../src/data/home';
+import { projectReadTime } from '../../src/data/projectReadTime';
+import { projectMarks, projectYears } from './workIndexData';
+import { NameJourney } from './name-journey/NameJourney';
+import type { NameScriptControl } from './NameScriptHeading';
+import { intro, playPath, featuredProjects, workProjects, type WorkProject } from './portfolioContent';
+import { canonicalUrl, getPageMeta, getStructuredData, isPortfolioPage, pagePath, pages, siteOrigin, type LoadedPage, type PagePath } from './portfolioPages';
+import { useNearViewport } from './useNearViewport';
 
-const { name, role, capabilities, tools, resumeUrl, contact } = homePageData;
-const intro = 'I’ve always liked seeing how people figure things out when the instructions run out. That curiosity drew me to human-centered design, and it still shapes what I make today.';
-const rentomojoPath = '/projects/rentomojo';
-const featuredProjects = homePageData.featuredProjects.toSorted(
-  (first, second) => Number(second.href === rentomojoPath) - Number(first.href === rentomojoPath),
-);
-const playPath = '/projects/my-other-side';
+const { name, resumeUrl, contact } = homePageData;
+const FooterDesk = lazy(() => import('./FooterDesk').then(module => ({ default: module.FooterDesk })));
+const lazyPages = Object.fromEntries(
+  Object.entries(pages).map(([path, page]) => [path, lazy(page.load)]),
+) as Record<PagePath, LazyExoticComponent<ComponentType<NameScriptControl>>>;
 
-function Thumbnail({ project, className, decorative = false }: {
+const groupsByYear = new Map<number | 'More work', WorkProject[]>();
+for (const project of workProjects) {
+  const year = projectYears[project.href] ?? 'More work';
+  const yearProjects = groupsByYear.get(year) ?? [];
+  yearProjects.push(project);
+  groupsByYear.set(year, yearProjects);
+}
+const groupedProjects = [...groupsByYear].sort(([first], [second]) => (Number(second) || 0) - (Number(first) || 0));
+const galleryProjects = groupedProjects.flatMap(([year, projects]) => projects.map(project => ({ year, project })));
+
+function Thumbnail({ project, className, decorative = false, mobile = false, priority = false }: {
   project: FeaturedProject;
   className?: string;
   decorative?: boolean;
+  mobile?: boolean;
+  priority?: boolean;
 }) {
   const { src, alt, video } = project.thumbnail;
   return src
-    ? <img className={className} src={src} alt={decorative ? '' : alt} />
-    : <video className={className} src={video} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : alt} preload="metadata" muted playsInline />;
+    ? <picture>
+      <source media={mobile ? '(max-width: 760px)' : '(min-width: 761px)'} srcSet={src} />
+      <img className={className} alt={decorative ? '' : alt} loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'} decoding={priority ? 'auto' : 'async'} />
+    </picture>
+    : <video className={className} src={video} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : alt} preload="none" muted playsInline />;
+}
+
+function MobileArtwork({ project, priority }: { project: FeaturedProject; priority: boolean }) {
+  const { ref, reached } = useNearViewport('0px');
+  return <div ref={ref} className="lab-mobile-art">
+    {(priority || reached) && <Thumbnail project={project} decorative mobile priority={priority} />}
+  </div>;
 }
 
 const projectArrows = {
@@ -39,151 +59,117 @@ const projectArrows = {
   diagonal: 'M4 12 12 4M6 4h6v6',
 };
 
+type ProjectArrow = keyof typeof projectArrows;
+
+function ProjectReadMeta({ href }: { href: string }) {
+  const mark = projectMarks[href];
+  const minutes = projectReadTime(href);
+  if (!mark && !minutes) return null;
+
+  return (
+    <span className="lab-project-meta">
+      {mark && <img className="lab-project-mark" src={`/project-marks/${mark.file}`} alt={mark.label} width={mark.width ?? 22} height={22} />}
+      {minutes && <span className="lab-read-time">~{minutes} min read</span>}
+    </span>
+  );
+}
+
+function WorkProjectLink({ project, arrow, active, onPreview, showArtwork = false, priority = false }: {
+  project: WorkProject;
+  arrow?: ProjectArrow;
+  active?: boolean;
+  onPreview?: (href: string) => void;
+  showArtwork?: boolean;
+  priority?: boolean;
+}) {
+  const minutes = projectReadTime(project.href);
+  return (
+    <Link
+      to={project.href}
+      className={active ? 'lab-project is-previewed' : 'lab-project'}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview?.(project.href); }}
+      onFocus={() => onPreview?.(project.href)}
+    >
+      {showArtwork && <MobileArtwork project={project} priority={priority} />}
+      <span className="lab-project-copy"><strong>{project.title}</strong>
+        {showArtwork ? <ProjectReadMeta href={project.href} />
+          : minutes && <span className="sr-only">About {minutes} minutes to read</span>}
+      </span>
+      {arrow && <svg aria-hidden="true" className="lab-arrow" data-arrow={arrow} viewBox="0 0 16 16"
+        width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+        <path d={projectArrows[arrow]} />
+      </svg>}
+    </Link>
+  );
+}
+
+function MobileWorkGallery() {
+  const [year, setYear] = useState(galleryProjects[0]?.year);
+  const syncYear = (list: HTMLUListElement) => {
+    const firstCard = list.firstElementChild;
+    if (!firstCard) return;
+
+    const start = firstCard.getBoundingClientRect().left + list.scrollLeft;
+    let nearest = 0;
+    let distance = Number.POSITIVE_INFINITY;
+    for (const [index, card] of Array.from(list.children).entries()) {
+      const offset = Math.abs(card.getBoundingClientRect().left - start);
+      if (offset < distance) {
+        distance = offset;
+        nearest = index;
+      }
+    }
+    setYear(galleryProjects[nearest].year);
+  };
+
+  return (
+    <section className="lab-mobile-gallery" aria-label="Projects">
+      <h2 className="lab-gallery-year" aria-live="polite" aria-atomic="true">{year}</h2>
+      <ul className="lab-project-list" onScroll={event => syncYear(event.currentTarget)}>
+        {galleryProjects.map(({ project }, index) => (
+          <li key={project.href}><WorkProjectLink project={project} showArtwork priority={index === 0} /></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function WorkIndex() {
   const [params] = useSearchParams();
   const choice = params.get('arrow');
   const arrow = choice === 'chevron' || choice === 'diagonal' ? choice : 'right';
-  const [active, setActive] = useState(0);
-  const preview = featuredProjects[active];
+  const [active, setActive] = useState(workProjects[0]?.href);
+  const preview = workProjects.find(project => project.href === active);
 
   return (
     <main id="main-content" className="lab-container">
       <header className="lab-intro">
-        <h1>{name}</h1>
-        <p>{intro}</p>
+        <NameJourney name={name}><p>{intro}</p></NameJourney>
       </header>
       <div className="lab-index">
         <section aria-label="Projects">
-        <ul className="lab-project-list" aria-label="Projects">
-          {featuredProjects.map((project, index) => (
-            <li key={project.href}>
-              <Link
-                to={project.href!}
-                className={index === active ? 'lab-project is-previewed' : 'lab-project'}
-                onPointerEnter={() => setActive(index)}
-                onFocus={() => setActive(index)}
-              >
-                <span className="lab-mobile-art"><Thumbnail project={project} /></span>
-                <span className="lab-project-copy">
-                  <strong>{project.title}</strong>
-                </span>
-                <svg aria-hidden="true" className="lab-arrow" data-arrow={arrow} viewBox="0 0 16 16"
-                  width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
-                  <path d={projectArrows[arrow]} />
-                </svg>
-              </Link>
-            </li>
+          {groupedProjects.map(([year, projects], i) => (
+            <section className="lab-project-year" aria-labelledby={`work-year-${i}`} key={year}>
+              <h2 id={`work-year-${i}`}>{year}</h2>
+              <ul>
+                {projects.map(project => (
+                  <li key={project.href}>
+                    <WorkProjectLink project={project} arrow={arrow} active={project.href === active} onPreview={setActive} />
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
         </section>
-        <figure className="lab-preview" key={preview.href}>
-          <Thumbnail className="lab-preview-art" project={preview} />
+        {preview && <figure className="lab-preview" key={preview.href}>
+          <ProjectReadMeta href={preview.href} />
+          <Link className="lab-preview-link" to={preview.href} aria-label={`Open case study: ${preview.title}`}>
+            <Thumbnail className="lab-preview-art" project={preview} priority />
+          </Link>
           <figcaption>{preview.description}</figcaption>
-        </figure>
+        </figure>}
       </div>
-    </main>
-  );
-}
-
-function About() {
-  return (
-    <main id="main-content" className="lab-container lab-about">
-      <header className="lab-about-intro">
-        <div>
-          <h1>{name}</h1>
-          <p className="lab-role">{role}</p>
-          <p>{intro}</p>
-          <div className="lab-about-links">
-            {resumeUrl && <a href={resumeUrl}>Résumé ↗</a>}
-            {contact.linkedin && <a href={contact.linkedin}>LinkedIn ↗</a>}
-          </div>
-        </div>
-        <img className="lab-portrait" src={aboutPortrait} width="540" height="360" alt={`Portrait of ${name}`} />
-      </header>
-      <section aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <dl>
-          <div><dt>RentoMojo</dt><dd>Visual Designer · May 2026–present</dd></div>
-          <div><dt>Elocien</dt><dd>Product Design Intern · January–April 2025</dd></div>
-          <div><dt>Sutra Networks</dt><dd>UX Design Intern · September–November 2021</dd></div>
-        </dl>
-      </section>
-      <section aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <dl>
-          <div><dt>Srishti Manipal Institute of Art, Design &amp; Technology</dt><dd>B.Des in Human Centered Design (Product Design) · 2022–2026</dd></div>
-        </dl>
-      </section>
-      <section aria-labelledby="practice-heading">
-        <h2 id="practice-heading">How I work</h2>
-        <dl>{capabilities.map(({title, text}) => (
-          <div key={title}><dt>{title}</dt><dd>{text}</dd></div>
-        ))}</dl>
-      </section>
-      <section aria-labelledby="tools-heading">
-        <h2 id="tools-heading">Tools</h2>
-        <ToolStrip tools={tools} />
-      </section>
-    </main>
-  );
-}
-
-type Piece = { title: string; category: string; src: string; alt: string; href?: string; summary?: string };
-const visuals = ['Speaker', 'Sword in stone', 'Tea break', 'Octopus', 'Sword detail', 'Footwear'];
-const identities = ['Porcupine', 'Cook My Site', 'Logo motion 01', 'Logo sketches', 'Sutronet', 'Logo motion 02', 'BAT Apparel'];
-const groups: Piece[][] = [
-  visualDesignImages.map((item, i) => ({ ...item, category: 'Visual design', title: visuals[i] })),
-  photos.map(item => ({ ...item, category: 'Photography' })),
-  logoIdentityMedia.map((item, i) => ({ ...item, category: 'Identity', title: identities[i] })),
-  motionStudies.map((src, i) => ({ src, category: 'Motion', title: 'Motion study 0' + (i + 1), alt: 'Motion study ' + (i + 1) })),
-  articles.map(item => ({ ...item, category: 'Writing', src: item.thumbnail, alt: '' })),
-];
-const pieces = Array.from({ length: Math.max(...groups.map(group => group.length)) },
-  (_, i) => groups.flatMap(group => group[i] ?? [])).flat();
-const filters = ['Everything', ...groups.map(group => group[0].category)];
-const selectPieces = (filter: string) => filter === 'Everything' ? pieces : pieces.filter(item => item.category === filter);
-
-function Play() {
-  const [params, setParams] = useSearchParams();
-  const filter = filters.find(key => key === params.get('show')) ?? 'Everything';
-  const [order, setOrder] = useState(pieces);
-  const visible = selectPieces(filter);
-  const ordered = order.filter(piece => visible.includes(piece));
-  return (
-    <main id="main-content" className="lab-play">
-      <form id="shuffle-gallery" onSubmit={event => {
-        event.preventDefault();
-        const next = [...order];
-        for (let i = next.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [next[i], next[j]] = [next[j], next[i]];
-        }
-        setOrder(next);
-        window.scrollTo(0, 0);
-      }} />
-      <h1 className="sr-only">My other side</h1>
-      <div className="lab-filters" role="group" aria-label="Filter Play">
-        {filters.map(key => <button key={key} aria-pressed={key === filter} onClick={() => {
-          setParams(key === 'Everything' ? {} : { show: key });
-          setOrder(pieces);
-        }}>{key}<sup>({selectPieces(key).length})</sup></button>)}
-      </div>
-      <span className="sr-only" role="status">{visible.length} pieces in {filter}</span>
-      <div className="lab-wall" key={filter + ordered[0].src}>
-        {[0, 1].map(column => <div key={column}>
-          {ordered.filter((_, i) => i % 2 === column).map(item => (
-            <figure key={item.src}>
-              {item.src.endsWith('.mp4')
-                ? <NearViewportVideo src={item.src} ariaLabel={item.alt} />
-                : <img src={item.src} loading="lazy" alt={item.alt} />}
-              <figcaption>{item.href ? <a href={item.href}>{item.title} ↗</a> : item.title}
-                <small>{item.summary ?? item.category}</small>
-              </figcaption>
-            </figure>
-          ))}
-        </div>)}
-      </div>
-
+      <MobileWorkGallery />
     </main>
   );
 }
@@ -211,11 +197,13 @@ function NextProjectPreview({ href, title }: ProjectFooterPreviewProps) {
   return (
     <nav className="lab-next-project" aria-label="Continue to another project">
       <Link to={href} className="lab-next-link">
-        <span>{title}</span>
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor"
-          strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"><path d={projectArrows.right} /></svg>
+        <span className="lab-next-label">
+          <span>{title}</span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+            strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"><path d={projectArrows.right} /></svg>
+        </span>
+        {project && <Thumbnail className="lab-next-art" project={project} decorative />}
       </Link>
-      {project && <Thumbnail className="lab-next-art" project={project} decorative />}
     </nav>
   );
 }
@@ -223,6 +211,7 @@ function NextProjectPreview({ href, title }: ProjectFooterPreviewProps) {
 const renderNextProjectPreview = (props: ProjectFooterPreviewProps) => <NextProjectPreview {...props} />;
 
 function Footer() {
+  const { ref, reached } = useNearViewport('120px 0px');
   return <footer className="lab-footer" onClick={event => {
     const link = (event.target as Element).closest('a');
     if (link?.href === window.location.href) window.scrollTo(0, 0);
@@ -234,38 +223,58 @@ function Footer() {
       <div><a href="https://medium.com/@hardikmonga311">Medium ↗</a><a href="https://unsplash.com/@hardikmonga">Unsplash ↗</a></div>
       <div><a href="https://www.instagram.com/holy.pix/">Instagram ↗</a><a href={`mailto:${contact.email}`}>Email ↗</a></div>
     </nav>
-    <FooterDesk playPath={playPath} />
+    <div ref={ref}>
+      <Suspense fallback={<div className="lab-desk-placeholder" />}>
+        {reached ? <FooterDesk playPath={playPath} /> : <div className="lab-desk-placeholder" />}
+      </Suspense>
+    </div>
     <p className="lab-footer-note">Built with intention 🌱 · © 2026 Hardik Monga</p>
   </footer>;
 }
 
-function Layout() {
+export function PortfolioLayout({ initialPage }: { initialPage?: LoadedPage }) {
   const { pathname, search } = useLocation();
+  const [manualScript, setManualScript] = useState<NameScriptControl['manualScript']>(null);
   useEffect(() => { window.scrollTo(0, 0); }, [search]);
-  const route = pathname.replace(/\/$/, '');
+  const route = pagePath(pathname);
   const play = route === playPath;
+  useEffect(() => {
+    const meta = getPageMeta(route);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl(route));
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl(route));
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content', siteOrigin + meta.image);
+    document.querySelector('meta[property="og:type"]')?.setAttribute('content', meta.caseStudy ? 'article' : 'website');
+    const structuredData = document.getElementById('portfolio-structured-data');
+    if (structuredData) structuredData.textContent = getStructuredData(route);
+  }, [route]);
+
   return (
     <div className={play ? 'lab-layout playing' : 'lab-layout'}>
       <ScrollToTop />
       <a className="lab-skip" href="#main-content">Skip to content</a>
       <Masthead play={play} />
       <ProjectFooterPreviewContext.Provider value={renderNextProjectPreview}>
-        <Routes>
-          <Route path="/" element={<WorkIndex />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects/airport-amr" element={<div className="lab-case"><AirportProject /></div>} />
-          <Route path="/projects/zomato-delivery" element={<div className="lab-case"><ZomatoProject /></div>} />
-          <Route path="/projects/vedapath" element={<div className="lab-case"><VedapathProject /></div>} />
-          <Route path="/projects/rentomojo" element={<div className="lab-case"><RentomojoProject /></div>} />
-          <Route path={playPath} element={<Play />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<main id="main-content" className="lab-container lab-route-loading" role="status">Loading…</main>}>
+          <Routes>
+            <Route path="/" element={<WorkIndex />} />
+            {Object.keys(lazyPages).filter(isPortfolioPage).map(path => {
+              const Component = initialPage?.path === path ? initialPage.Component : lazyPages[path];
+              const page = <Component manualScript={manualScript} onManualScriptChange={setManualScript} />;
+              return <Route key={path} path={path} element={pages[path].caseStudy ? <div className="lab-case">{page}</div> : page} />;
+            })}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </ProjectFooterPreviewContext.Provider>
       <Footer />
     </div>
   );
 }
 
-export function WorkIndexApp() {
-  return <BrowserRouter><Layout /></BrowserRouter>;
+export function WorkIndexApp({ initialPage }: { initialPage?: LoadedPage }) {
+  return <BrowserRouter><PortfolioLayout initialPage={initialPage} /></BrowserRouter>;
 }

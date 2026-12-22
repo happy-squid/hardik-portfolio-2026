@@ -125,6 +125,7 @@ export function RentomojoProject() {
                 ref={frame}
                 title="Rentomojo Baby & Kids interactive presentation"
                 src={rentomojoDeckHref}
+                loading="lazy"
                 onLoad={() => {
                   const deck = frame.current?.contentDocument;
                   deck?.addEventListener('keydown', event => {

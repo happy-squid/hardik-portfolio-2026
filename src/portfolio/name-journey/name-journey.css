@@ -1,0 +1,61 @@
+.lab-journey {
+  --journey-now: #ffc933;
+  --journey-soft: cubic-bezier(.22, 1, .36, 1);
+}
+.lab-journey-row { display: flex; align-items: center; width: fit-content; max-width: 100%; }
+
+/* The name and arrow are one button. The arrow eases in on hover, focus or the timed introduction. */
+.lab-journey-toggle {
+  display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none;
+  font: inherit; letter-spacing: inherit; white-space: nowrap; color: inherit; cursor: pointer;
+}
+.lab-journey-toggle svg {
+  box-sizing: content-box; flex: none; padding: 13px 8px 13px 10px; color: var(--accent);
+  opacity: 0; translate: -10px 0;
+  transition: opacity .4s ease .15s, translate .5s var(--journey-soft) .15s;
+}
+.lab-journey-toggle:is(:hover, :focus-visible) svg,
+.lab-journey:is([data-open='true'], [data-arrow-introduced='true']) .lab-journey-toggle svg {
+  opacity: 1; translate: 0 0;
+  transition: opacity .6s ease .06s, translate .75s var(--journey-soft) .06s;
+}
+.lab-journey-toggle path { transform-origin: 11px 11px; transition: transform .45s var(--journey-soft); }
+.lab-journey[data-open='true'] .lab-journey-toggle path { transform: scaleX(-1); }
+
+.lab-journey-drawer {
+  flex: 0 1 364px; min-width: 0; width: 364px; height: 32px; margin-left: 2px; overflow: hidden;
+  visibility: hidden; transition: visibility 0s .5s;
+}
+.lab-journey[data-open='true'] .lab-journey-drawer { visibility: visible; transition-delay: 0s; }
+.lab-journey-tray {
+  display: flex; height: 100%; transform: translateX(-101%);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+.lab-journey[data-open='true'] .lab-journey-tray { transform: none; }
+.lab-journey-step {
+  flex: 1; min-width: 0; padding: 0; border: 1px solid var(--accent); border-radius: 0; background: none;
+  font: 500 13px/1 var(--lab-heading); letter-spacing: -.01em; color: var(--accent); cursor: pointer;
+}
+.lab-journey-step + .lab-journey-step { border-left: 0; }
+.lab-journey-step[data-active='true'] { background: var(--journey-now); color: var(--ink); }
+/* While a clicked year is kept, it stays solid yellow and other years preview in a lighter one. */
+.lab-journey[data-kept='true'] .lab-journey-step[data-active='true'] { background: #ffefc0; }
+.lab-journey[data-kept='true'] .lab-journey-step[aria-pressed='true'] { background: var(--journey-now); color: var(--ink); }
+.lab-journey .lab-journey-step:focus-visible { outline-offset: -3px; }
+
+/* The chapter takes the intro's place, so the page below never moves. */
+.lab-journey-words { position: relative; }
+.lab-journey-words > p { transition: opacity .1s; }
+.lab-journey .lab-journey-story {
+  position: absolute; top: 0; left: 0; width: min(520px, 100%); max-width: none;
+  opacity: 0; pointer-events: none;
+}
+.lab-journey-story strong { display: block; font-family: var(--lab-heading); font-weight: 500; color: var(--ink); }
+.lab-journey[data-reading='false'] .lab-journey-words > p:first-child,
+.lab-journey[data-reading='true'] .lab-journey-story { transition-delay: .1s; }
+.lab-journey[data-reading='true'] .lab-journey-words > p:first-child { opacity: 0; }
+.lab-journey[data-reading='true'] .lab-journey-story { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-journey * { transition: none !important; }
+}

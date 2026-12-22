@@ -134,7 +134,7 @@ function ProductCarousel({ section }: { section: ProductSection }) {
               <video
                 controls
                 playsInline
-                preload="metadata"
+                preload="none"
                 poster={section.evidence.video.poster}
                 aria-label={`${section.product} ${section.evidence.video.title}`}
                 className="block aspect-video w-full bg-black object-contain"

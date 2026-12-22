@@ -1,3 +1,5 @@
+import { projectReadMinutes } from './projectReadTime';
+
 export interface ProjectMetadataItem {
   label: string;
   value: string;
@@ -106,7 +108,7 @@ export interface ProjectData {
     scope: string;
   };
   heroAlt: string;
-  heroVideo?: string;
+  heroImage: string;
   valueAdded: {
     label: string;
     statement: string;
@@ -134,16 +136,15 @@ export const zomatoProject: ProjectData = {
   slug: 'zomato-delivery',
   title: "Helping delivery partners find the right entrance after reaching the customer's building",
   metadata: {
-    readTime: '5 min',
+    readTime: `${projectReadMinutes['/projects/zomato-delivery']} min`,
     category: 'Product Design, UX Research, Systems Thinking',
     tools: 'Figma, FigJam',
     projectType: 'Self-initiated',
     role: 'End-to-end Product Designer',
     scope: 'Research, systems mapping, interaction design, UI and prototyping',
   },
-  heroAlt:
-    'Zomato Delivery — product-screen composition showing the redesigned delivery worker interface',
-  heroVideo: '/projects/zomato/cover-loop.mp4',
+  heroAlt: 'Illustration of delivery partners coordinating over chat and a shared location pin.',
+  heroImage: '/projects/zomato/drivers-ill.png',
   valueAdded: {
     label: 'Value added for Zomato',
     statement:
