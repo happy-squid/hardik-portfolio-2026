@@ -75,8 +75,10 @@ export const homePageData: HomePageData = {
       href: '/projects/airport-amr',
       ribbon: 'Client Collaboration',
       thumbnail: {
-        src: '/projects/airport-amr/hero/hero-genui-system-overview.webp',
-        alt: 'Passenger-service interface system showing flight, navigation, mobility, assistance, dining, shopping, and currency cards around a central phone.',
+        // The cover is the first frame of the loop.
+        src: '/projects/airport-amr/thumbnail/words-into-interface.webp',
+        video: '/projects/airport-amr/thumbnail/words-into-interface.mp4',
+        alt: 'A text box reading “I’m hungry” above the card it produced: a restaurant three minutes from the gate, with buttons to start walking or see the menu. The same box goes on to answer requests about heavy bags, a gate change, and wheelchair help.',
       },
       proof:
         'Shows how I design across phone, kiosk, vehicle interior, and exterior display surfaces.',
