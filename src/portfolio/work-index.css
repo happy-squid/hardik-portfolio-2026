@@ -114,6 +114,13 @@
   max-height: min(56svh, 520px);
   border-radius: 8px;
 }
+/* A looping thumbnail: the video sits exactly over its cover image. */
+.lab-motion { position: relative; display: block; width: fit-content; max-width: 100%; border-radius: 8px; overflow: hidden; }
+.lab-motion > video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.lab-motion.is-playing > video { opacity: 1; }
+/* The loop opens on a white screen, so a hairline keeps its edge visible on the page. */
+.lab-motion::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
+.lab-next-link .lab-motion:not(.is-playing)::after { content: none; }
 .lab-preview figcaption {
   max-width: 62ch;
   max-block-size: calc(7rem - 30px);
@@ -218,6 +225,7 @@
   .lab-project-list > li { min-width: 0; scroll-snap-align: start; }
   .lab-project { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 0; align-items: start; }
   .lab-mobile-art { display: block; grid-column: 1 / -1; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #efedf0; }
+  .lab-mobile-art .lab-motion { width: 100%; height: 100%; }
   .lab-mobile-art picture { display: block; height: 100%; }
   .lab-mobile-art :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
   .lab-about dl > div { grid-template-columns: 1fr; gap: 3px; }

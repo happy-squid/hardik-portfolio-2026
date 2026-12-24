@@ -12,6 +12,7 @@ import type { NameScriptControl } from './NameScriptHeading';
 import { intro, playPath, featuredProjects, workProjects, type WorkProject } from './portfolioContent';
 import { canonicalUrl, getPageMeta, getStructuredData, isPortfolioPage, pagePath, pages, siteOrigin, type LoadedPage, type PagePath } from './portfolioPages';
 import { useNearViewport } from './useNearViewport';
+import { MotionThumbnail } from './MotionThumbnail';
 
 const { name, resumeUrl, contact } = homePageData;
 const FooterDesk = lazy(() => import('./FooterDesk').then(module => ({ default: module.FooterDesk })));
@@ -29,21 +30,26 @@ for (const project of workProjects) {
 const groupedProjects = [...groupsByYear].sort(([first], [second]) => (Number(second) || 0) - (Number(first) || 0));
 const galleryProjects = groupedProjects.flatMap(([year, projects]) => projects.map(project => ({ year, project })));
 
-function Thumbnail({ project, className, decorative = false, mobile = false, priority = false }: {
+function Thumbnail({ project, className, decorative = false, mobile = false, priority = false, playOn = 'view' }: {
   project: FeaturedProject;
   className?: string;
   decorative?: boolean;
   mobile?: boolean;
   priority?: boolean;
+  playOn?: 'view' | 'hover';
 }) {
   const { src, alt, video } = project.thumbnail;
-  return src
-    ? <picture>
+  if (!src) {
+    return <video className={className} src={video} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : alt} preload="none" muted playsInline />;
+  }
+  const cover = (
+    <picture>
       <source media={mobile ? '(max-width: 760px)' : '(min-width: 761px)'} srcSet={src} />
       <img className={className} alt={decorative ? '' : alt} loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'} decoding={priority ? 'auto' : 'async'} />
     </picture>
-    : <video className={className} src={video} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : alt} preload="none" muted playsInline />;
+  );
+  return video ? <MotionThumbnail video={video} playOn={playOn}>{cover}</MotionThumbnail> : cover;
 }
 
 function MobileArtwork({ project, priority }: { project: FeaturedProject; priority: boolean }) {
@@ -202,7 +208,7 @@ function NextProjectPreview({ href, title }: ProjectFooterPreviewProps) {
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor"
             strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"><path d={projectArrows.right} /></svg>
         </span>
-        {project && <Thumbnail className="lab-next-art" project={project} decorative />}
+        {project && <Thumbnail className="lab-next-art" project={project} decorative playOn="hover" />}
       </Link>
     </nav>
   );

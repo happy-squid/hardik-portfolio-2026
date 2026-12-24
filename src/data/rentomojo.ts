@@ -8,7 +8,9 @@ export const rentomojoProject = {
   tags: ['Interaction design', 'Product discovery', 'Motion'],
   href: '/projects/rentomojo',
   thumbnail: {
-    src: '/projects/rentomojo/presentation/deck/images/preview-video.webp',
-    alt: 'Rentomojo mobile catalogue with a yellow category banner above the product listings.',
+    // The cover is the first frame of the loop.
+    src: '/projects/rentomojo/thumbnail/one-tap-whole-app.webp',
+    video: '/projects/rentomojo/thumbnail/one-tap-whole-app.mp4',
+    alt: 'Baby & Kids category button from the Rentomojo app, shown close up. It leads into the redesigned product images for a children’s chair and the 30.6% cart-to-order conversion of the best tested page layout.',
   },
 } satisfies FeaturedProject;
