@@ -1,5 +1,5 @@
 .lab-journey {
-  --journey-now: #ffc933;
+  --journey-kept: #dcdffb;
   --journey-soft: cubic-bezier(.22, 1, .36, 1);
 }
 .lab-journey-row { display: flex; align-items: center; width: fit-content; max-width: 100%; }
@@ -33,15 +33,23 @@
 }
 .lab-journey[data-open='true'] .lab-journey-tray { transform: none; }
 .lab-journey-step {
+  display: grid; place-items: center; overflow: hidden;
   flex: 1; min-width: 0; padding: 0; border: 1px solid var(--accent); border-radius: 0; background: none;
   font: 500 13px/1 var(--lab-heading); letter-spacing: -.01em; color: var(--accent); cursor: pointer;
+  transition: background-color .16s, color .16s;
 }
 .lab-journey-step + .lab-journey-step { border-left: 0; }
-.lab-journey-step[data-active='true'] { background: var(--journey-now); color: var(--ink); }
-/* While a clicked year is kept, it stays solid yellow and other years preview in a lighter one. */
-.lab-journey[data-kept='true'] .lab-journey-step[data-active='true'] { background: #ffefc0; }
-.lab-journey[data-kept='true'] .lab-journey-step[aria-pressed='true'] { background: var(--journey-now); color: var(--ink); }
-.lab-journey .lab-journey-step:focus-visible { outline-offset: -3px; }
+
+/* The year slides up and its icon follows. */
+.lab-journey-step > * { grid-area: 1 / 1; transition: translate .32s var(--journey-soft); }
+.lab-journey-icon { translate: 0 30px; }
+.lab-journey-step:is([data-active='true'], [aria-pressed='true']) .lab-journey-label { translate: 0 -30px; }
+.lab-journey-step:is([data-active='true'], [aria-pressed='true']) .lab-journey-icon { translate: 0 0; }
+
+/* Solid blue is the year being read. A clicked year goes light blue while another is previewed. */
+.lab-journey-step[aria-pressed='true'] { background: var(--journey-kept); }
+.lab-journey-step[data-active='true'] { background: var(--accent); color: white; }
+.lab-journey .lab-journey-step:focus-visible { outline-color: currentColor; outline-offset: -4px; }
 
 /* The chapter takes the intro's place, so the page below never moves. */
 .lab-journey-words { position: relative; }

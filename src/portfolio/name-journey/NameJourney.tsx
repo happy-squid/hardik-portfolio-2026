@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { journey } from './journeyData';
+import { journeyIcons, type JourneyIconName } from './journeyIcons';
 import './name-journey.css';
 
 const desktopQuery = '(min-width: 761px) and (hover: hover) and (pointer: fine)';
@@ -9,6 +10,18 @@ const watchDesktop = (update: () => void) => {
   desktop.addEventListener('change', update);
   return () => desktop.removeEventListener('change', update);
 };
+
+function JourneyIcon({ name }: { name: JourneyIconName }) {
+  const rows = journeyIcons[name];
+  const blocks = rows.flatMap((row, y) =>
+    [...row.matchAll(/#+/g)].map(({ 0: run, index }) => `M${index} ${y}h${run.length}v1h-${run.length}z`));
+  return (
+    <svg className="lab-journey-icon" aria-hidden="true" width={rows[0].length * 2} height={rows.length * 2}
+      viewBox={`0 0 ${rows[0].length} ${rows.length}`} fill="currentColor" shapeRendering="crispEdges">
+      <path d={blocks.join('')} />
+    </svg>
+  );
+}
 
 type NameJourneyProps = { name: string; children: ReactNode };
 
@@ -126,7 +139,8 @@ function NameWithDrawer({ name, children }: NameJourneyProps) {
                 aria-label={`${step.when}: ${step.title}`}
                 onPointerEnter={() => point(index)} onFocus={() => point(index)}
                 onClick={() => setKept(current => current === index ? null : index)}>
-                {step.label}
+                <span className="lab-journey-label">{step.label}</span>
+                <JourneyIcon name={step.icon} />
               </button>
             ))}
           </div>
