@@ -100,7 +100,12 @@ export const homePageData: HomePageData = {
       description: 'A mobile app redesign focused on a calmer homepage and a smoother path to reading each shloka.',
       tags: vedapathTags,
       href: '/projects/vedapath',
-      thumbnail: { src: '/projects/vedapath/01.png', alt: 'Vedapath redesign overview' },
+      thumbnail: {
+        // The cover is the first frame of the loop.
+        src: '/projects/vedapath/thumbnail/the-changes.webp',
+        video: '/projects/vedapath/thumbnail/the-changes.mp4',
+        alt: 'Three screens of the original Vedapath app: a crowded home page between two chapter-selection pages. The loop then shows the redesign, with scriptures first on the home page, the meaning on the same page as the verse, and a list for jumping to any chapter.',
+      },
       proof: '',
     },
     ...(import.meta.env.DEV ? [rentomojoProject] : []),
