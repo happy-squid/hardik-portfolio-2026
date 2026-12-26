@@ -89,8 +89,10 @@ export const homePageData: HomePageData = {
       tags: zomatoTags,
       href: '/projects/zomato-delivery',
       thumbnail: {
-        src: '/projects/zomato/drivers-ill.png',
-        alt: 'Illustration of delivery partners coordinating over chat and a shared location pin.',
+        // The cover is the first frame of the loop.
+        src: '/projects/zomato/thumbnail/landmarks-card.webp',
+        video: '/projects/zomato/thumbnail/landmarks-card.mp4',
+        alt: 'The Reach Drop screen of the delivery app with a red pin on its map. The loop then lifts out the Community Landmarks card, which scrolls through photos and short tips from other riders, and shows the full landmarks list and the add-a-note screen beside it.',
       },
       proof:
         'Shows how I identify a narrow workflow problem and translate it into a screen-level product response.',
