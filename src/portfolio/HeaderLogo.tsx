@@ -31,7 +31,11 @@ export function HeaderLogo() {
   }, []);
 
   return (
-    <Link ref={logoRef} to="/" reloadDocument={pathname === '/'} className="lab-identity lh-06" aria-label="Home">
+    <Link ref={logoRef} to="/" onClick={event => {
+      if (pathname !== '/' || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      window.location.reload();
+    }} className="lab-identity lh-06" aria-label="Home">
       <span className="lh-art" aria-hidden="true">
         <img className="lh-base" src="/logo.png" width="24" height="24" alt="" />
         <img className="lh-layer lh-a" src="/logo.png" width="24" height="24" alt="" />

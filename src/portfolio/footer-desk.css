@@ -1,18 +1,22 @@
 .lab-desk-area { margin-top: clamp(24px, 4vw, 58px); }
 .desk-instructions {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
   color: #e0e2ff;
   font-size: .78rem;
 }
-.desk-instructions button { min-height: 36px; text-underline-offset: 3px; text-decoration: underline; }
+.desk-instructions > span { padding-top: calc((44px - 1lh) / 2); }
+.desk-instructions button { min-height: 44px; font: inherit; padding: 0; text-underline-offset: 3px; text-decoration: underline; }
 .desk-instructions button:disabled { opacity: .45; cursor: default; }
-.desk-actions { display: flex; flex-wrap: wrap; gap: 0 14px; justify-content: flex-end; align-items: center; }
+.desk-actions { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 0 14px; justify-content: flex-end; align-items: center; }
 .desk-actions .desk-reset {
   display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
   border-radius: 50%; cursor: pointer;
+}
+@media (max-width: 480px) {
+  .desk-actions { flex-direction: column; align-items: flex-end; }
 }
 .desk-reset:hover { background: #ffffff18; }
 .lab-desk {
