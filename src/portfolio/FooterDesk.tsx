@@ -1,8 +1,8 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { homePageData } from '../../src/data/home';
-import { ZoomDialog } from '../../src/components/ZoomableImage';
+import { homePageData } from '../data/home';
+import { ZoomDialog } from '../components/ZoomableImage';
 import { photographyPlaceholders as photos } from './playData';
 import camera from './media/camera.png';
 import envelope from './media/envelope.png';
@@ -95,7 +95,7 @@ function DeskObject({ className, lift, children, label }: {
 }
 
 function ObjectImage({ asset }: { asset: keyof typeof objectMedia }) {
-  return <img className="desk-cutout" src={objectMedia[asset]} alt="" draggable={false} loading="lazy" />;
+  return <img className="desk-cutout" src={objectMedia[asset]} alt="" draggable={false} />;
 }
 
 function DeskMarker({ lift, onInk }: { lift: () => number; onInk: (point: Position, begin: boolean) => void }) {
@@ -165,7 +165,15 @@ function DeskMarks({ strokes }: { strokes: string[] }) {
   );
 }
 
-export function FooterDesk({ playPath }: { playPath: string }) {
+export function FooterDesk({ playPath, eager }: { playPath: string; eager: boolean }) {
+  useEffect(() => {
+    if (!eager) return;
+    for (const photo of photos.slice(1)) {
+      const image = new Image();
+      image.src = photo.src;
+    }
+  }, [eager]);
+
   const [photoIndex, setPhotoIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [audioError, setAudioError] = useState(false);
@@ -233,7 +241,7 @@ export function FooterDesk({ playPath }: { playPath: string }) {
         <button className="desk-camera-button" type="button" title="Show next photo" aria-label="Show next photo"
           onClick={() => setPhotoIndex(index => (index + 1) % photos.length)}>
           <ObjectImage asset="camera" />
-          <img className="desk-camera-photo" src={photo.src} alt={photo.alt} loading="lazy" draggable={false} />
+          <img className="desk-camera-photo" src={photo.src} alt={photo.alt} draggable={false} />
         </button>
       </DeskObject>
       <DeskObject className="desk-laptop" lift={lift} label="Laptop">
@@ -245,7 +253,9 @@ export function FooterDesk({ playPath }: { playPath: string }) {
           aria-label={`${isPlaying ? 'Pause' : 'Play'} ${footerTrack.title} by ${footerTrack.artist}`}>
           <ObjectImage asset="vinyl" />
           <span className="desk-audio-label">
-            <span aria-hidden="true">{isPlaying ? 'Ⅱ' : '▶'}</span>
+            <svg aria-hidden="true" width="1.15em" height="1.15em" viewBox="0 0 16 16" fill="currentColor">
+              <path d={isPlaying ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M4 2 14 8 4 14Z'} />
+            </svg>
             <span className="desk-track-title"><strong>{footerTrack.title}</strong><span>{footerTrack.artist}</span></span>
           </span>
         </button>
@@ -270,14 +280,14 @@ export function FooterDesk({ playPath }: { playPath: string }) {
       <DeskObject className="desk-sketch" lift={lift}>
         <button type="button" className="desk-sketch-paper" aria-label="Enlarge the early sketch"
           aria-haspopup="dialog" ref={sketchTrigger} onClick={() => setSketchOpen(true)}>
-          <img src={deskSketch} alt={deskSketchAlt} loading="lazy" draggable={false} />
+          <img src={deskSketch} alt={deskSketchAlt} draggable={false} />
         </button>
       </DeskObject>
       <DeskMarker lift={lift} onInk={drawInk} />
     </div>
     {sketchOpen && <ZoomDialog src={deskSketch} alt={deskSketchAlt} onClose={closeSketch} />}
     <div role="status" className="sr-only">{photo.title}. {photoIndex + 1} of {photos.length}.</div>
-    <audio ref={audioRef} preload="none" onPlay={() => setIsPlaying(true)}
+    <audio ref={audioRef} src={eager ? footerTrack.src : undefined} preload={eager ? 'auto' : 'none'} onPlay={() => setIsPlaying(true)}
       onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)}
       onError={() => { setIsPlaying(false); setAudioError(true); }} />
     {audioError && <p className="desk-audio-error" role="status">The track couldn’t play. Try again.</p>}

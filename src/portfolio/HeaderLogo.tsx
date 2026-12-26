@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import './header-logo.css';
 
 export function HeaderLogo() {
+  const { pathname } = useLocation();
   const logoRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export function HeaderLogo() {
   }, []);
 
   return (
-    <Link ref={logoRef} to="/" className="lab-identity lh-06" aria-label="Home">
+    <Link ref={logoRef} to="/" reloadDocument={pathname === '/'} className="lab-identity lh-06" aria-label="Home">
       <span className="lh-art" aria-hidden="true">
         <img className="lh-base" src="/logo.png" width="24" height="24" alt="" />
         <img className="lh-layer lh-a" src="/logo.png" width="24" height="24" alt="" />

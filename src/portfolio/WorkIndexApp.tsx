@@ -1,11 +1,13 @@
+import { LinkArrow } from './LinkArrow';
+import { projectArrows } from './projectArrows';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { ComponentType, LazyExoticComponent } from 'react';
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom';
-import { ScrollToTop } from '../../src/components/ScrollToTop';
+import { ScrollToTop } from '../components/ScrollToTop';
 import { HeaderLogo } from './HeaderLogo';
-import { ProjectFooterPreviewContext, type ProjectFooterPreviewProps } from '../../src/components/ProjectFooterPreviewContext';
-import { homePageData, type FeaturedProject } from '../../src/data/home';
-import { projectReadTime } from '../../src/data/projectReadTime';
+import { ProjectFooterPreviewContext, type ProjectFooterPreviewProps } from '../components/ProjectFooterPreviewContext';
+import { homePageData, type FeaturedProject } from '../data/home';
+import { projectReadTime } from '../data/projectReadTime';
 import { projectMarks, projectYears } from './workIndexData';
 import { NameJourney } from './name-journey/NameJourney';
 import type { NameScriptControl } from './NameScriptHeading';
@@ -45,25 +47,12 @@ function Thumbnail({ project, className, decorative = false, mobile = false, pri
   const cover = (
     <picture>
       <source media={mobile ? '(max-width: 760px)' : '(min-width: 761px)'} srcSet={src} />
-      <img className={className} alt={decorative ? '' : alt} loading={priority ? 'eager' : 'lazy'}
+      <img className={className} alt={decorative ? '' : alt} loading={playOn === 'view' ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'} decoding={priority ? 'auto' : 'async'} />
     </picture>
   );
-  return video ? <MotionThumbnail video={video} playOn={playOn}>{cover}</MotionThumbnail> : cover;
+  return video ? <MotionThumbnail mobile={mobile} video={video} playOn={playOn}>{cover}</MotionThumbnail> : cover;
 }
-
-function MobileArtwork({ project, priority }: { project: FeaturedProject; priority: boolean }) {
-  const { ref, reached } = useNearViewport('0px');
-  return <div ref={ref} className="lab-mobile-art">
-    {(priority || reached) && <Thumbnail project={project} decorative mobile priority={priority} />}
-  </div>;
-}
-
-const projectArrows = {
-  right: 'M2.5 8h10m-4-4 4 4-4 4',
-  chevron: 'm6 4 4 4-4 4',
-  diagonal: 'M4 12 12 4M6 4h6v6',
-};
 
 type ProjectArrow = keyof typeof projectArrows;
 
@@ -96,7 +85,7 @@ function WorkProjectLink({ project, arrow, active, onPreview, showArtwork = fals
       onPointerEnter={event => { if (event.pointerType === 'mouse') onPreview?.(project.href); }}
       onFocus={() => onPreview?.(project.href)}
     >
-      {showArtwork && <MobileArtwork project={project} priority={priority} />}
+      {showArtwork && <div className="lab-mobile-art"><Thumbnail project={project} decorative mobile priority={priority} /></div>}
       <span className="lab-project-copy"><strong>{project.title}</strong>
         {showArtwork ? <ProjectReadMeta href={project.href} />
           : minutes && <span className="sr-only">About {minutes} minutes to read</span>}
@@ -167,13 +156,15 @@ function WorkIndex() {
             </section>
           ))}
         </section>
-        {preview && <figure className="lab-preview" key={preview.href}>
-          <ProjectReadMeta href={preview.href} />
-          <Link className="lab-preview-link" to={preview.href} aria-label={`Open case study: ${preview.title}`}>
-            <Thumbnail className="lab-preview-art" project={preview} priority />
-          </Link>
-          <figcaption>{preview.description}</figcaption>
-        </figure>}
+        {workProjects.map(project => (
+          <figure className="lab-preview" key={project.href} hidden={project !== preview}>
+            <ProjectReadMeta href={project.href} />
+            <Link className="lab-preview-link" to={project.href} aria-label={`Open case study: ${project.title}`}>
+              <Thumbnail className="lab-preview-art" project={project} priority={project === workProjects[0]} />
+            </Link>
+            <figcaption>{project.description}</figcaption>
+          </figure>
+        ))}
       </div>
       <MobileWorkGallery />
     </main>
@@ -217,21 +208,22 @@ function NextProjectPreview({ href, title }: ProjectFooterPreviewProps) {
 const renderNextProjectPreview = (props: ProjectFooterPreviewProps) => <NextProjectPreview {...props} />;
 
 function Footer() {
+  const home = useLocation().pathname === '/';
   const { ref, reached } = useNearViewport('120px 0px');
   return <footer className="lab-footer" onClick={event => {
     const link = (event.target as Element).closest('a');
     if (link?.href === window.location.href) window.scrollTo(0, 0);
   }}>
     <nav aria-label="Footer">
-      <div><a href={resumeUrl}>Résumé ↗</a><a href="#main-content" onClick={() => window.scrollTo(0, 0)}>Top ↑</a></div>
+      <div><a href={resumeUrl}>Résumé<LinkArrow /></a><a href="#main-content" onClick={() => window.scrollTo(0, 0)}>Top<LinkArrow up /></a></div>
       <div><Link to="/">Home</Link><Link to={playPath}>Play</Link></div>
-      <div><Link to="/about">About</Link><a href={contact.linkedin}>LinkedIn ↗</a></div>
-      <div><a href="https://medium.com/@hardikmonga311">Medium ↗</a><a href="https://unsplash.com/@hardikmonga">Unsplash ↗</a></div>
-      <div><a href="https://www.instagram.com/holy.pix/">Instagram ↗</a><a href={`mailto:${contact.email}`}>Email ↗</a></div>
+      <div><Link to="/about">About</Link><a href={contact.linkedin}>LinkedIn<LinkArrow /></a></div>
+      <div><a href="https://medium.com/@hardikmonga311">Medium<LinkArrow /></a><a href="https://unsplash.com/@hardikmonga">Unsplash<LinkArrow /></a></div>
+      <div><a href="https://www.instagram.com/holy.pix/">Instagram<LinkArrow /></a><a href={`mailto:${contact.email}`}>Email<LinkArrow /></a></div>
     </nav>
     <div ref={ref}>
       <Suspense fallback={<div className="lab-desk-placeholder" />}>
-        {reached ? <FooterDesk playPath={playPath} /> : <div className="lab-desk-placeholder" />}
+        {home || reached ? <FooterDesk playPath={playPath} eager={home} /> : <div className="lab-desk-placeholder" />}
       </Suspense>
     </div>
     <p className="lab-footer-note">Built with intention 🌱 · © 2026 Hardik Monga</p>
