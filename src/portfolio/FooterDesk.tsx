@@ -205,7 +205,7 @@ export function FooterDesk({ playPath, eager }: { playPath: string; eager: boole
       return;
     }
     setAudioError(false);
-    if (!player.getAttribute('src') || player.error) player.src = footerTrack.src;
+    if (player.error) player.load();
     void player.play().catch((error: unknown) => {
       if (!(error instanceof DOMException && error.name === 'AbortError')) setAudioError(true);
     });
@@ -287,7 +287,7 @@ export function FooterDesk({ playPath, eager }: { playPath: string; eager: boole
     </div>
     {sketchOpen && <ZoomDialog src={deskSketch} alt={deskSketchAlt} onClose={closeSketch} />}
     <div role="status" className="sr-only">{photo.title}. {photoIndex + 1} of {photos.length}.</div>
-    <audio ref={audioRef} src={eager ? footerTrack.src : undefined} preload={eager ? 'auto' : 'none'} onPlay={() => setIsPlaying(true)}
+    <audio ref={audioRef} src={footerTrack.src} preload={eager ? 'auto' : 'none'} onPlay={() => setIsPlaying(true)}
       onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)}
       onError={() => { setIsPlaying(false); setAudioError(true); }} />
     {audioError && <p className="desk-audio-error" role="status">The track couldn’t play. Try again.</p>}

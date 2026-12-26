@@ -16,6 +16,8 @@ export interface FeaturedProject {
     src?: string;
     alt: string;
     video?: string;
+    mobileLoop?: string;
+    mobileOpening?: string;
     fit?: 'cover' | 'contain';
   };
   /** One line on what this project proves to a hiring manager. */
@@ -78,6 +80,7 @@ export const homePageData: HomePageData = {
         // The cover is the first frame of the loop.
         src: '/projects/airport-amr/thumbnail/words-into-interface.webp',
         video: '/projects/airport-amr/thumbnail/words-into-interface.mp4',
+        mobileLoop: '/projects/airport-amr/thumbnail/words-into-interface-mobile.webp',
         alt: 'A text box reading “I’m hungry” above the card it produced: a restaurant three minutes from the gate, with buttons to start walking or see the menu. The same box goes on to answer requests about heavy bags, a gate change, and wheelchair help.',
       },
       proof:
@@ -92,6 +95,7 @@ export const homePageData: HomePageData = {
         // The cover is the first frame of the loop.
         src: '/projects/zomato/thumbnail/landmarks-card.webp',
         video: '/projects/zomato/thumbnail/landmarks-card.mp4',
+        mobileLoop: '/projects/zomato/thumbnail/landmarks-card-mobile.webp',
         alt: 'The Reach Drop screen of the delivery app with a red pin on its map. The loop then lifts out the Community Landmarks card, which scrolls through photos and short tips from other riders, and shows the full landmarks list and the add-a-note screen beside it.',
       },
       proof:
@@ -106,6 +110,7 @@ export const homePageData: HomePageData = {
         // The cover is the first frame of the loop.
         src: '/projects/vedapath/thumbnail/the-changes.webp',
         video: '/projects/vedapath/thumbnail/the-changes.mp4',
+        mobileLoop: '/projects/vedapath/thumbnail/the-changes-mobile.webp',
         alt: 'Three screens of the original Vedapath app: a crowded home page between two chapter-selection pages. The loop then shows the redesign, with scriptures first on the home page, the meaning on the same page as the verse, and a list for jumping to any chapter.',
       },
       proof: '',

@@ -3,22 +3,20 @@ import type { ReactNode } from 'react';
 import { afterFirstPreview } from './afterFirstPreview';
 import { startVideo } from '../components/videoPlayback';
 
-/**
- * Plays a silent loop over a cover image. The cover is the loop's first frame, so
- * it stands in while the video loads, when autoplay is blocked, and under reduced
- * motion. Only the visible homepage layout buffers its loops in advance.
- */
-export function MotionThumbnail({ video, playOn, mobile, mobilePoster, children }: {
+/** Silent thumbnail with a separate cover, so the phone's video UI stays hidden
+ * until frames advance. A policy-blocked mobile loop can play as an animated image. */
+export function MotionThumbnail({ video, playOn, mobile, firstMobile, fallback, children }: {
   video: string;
   mobile: boolean;
-  mobilePoster?: string;
+  firstMobile: boolean;
+  fallback?: string;
   /** Play while on screen, or only while the surrounding link is hovered or focused. */
   playOn: 'view' | 'hover';
   children: ReactNode;
 }) {
-  const firstMobile = Boolean(mobilePoster);
   const hostRef = useRef<HTMLSpanElement>(null);
   const clipRef = useRef<HTMLVideoElement>(null);
+  const [useBackup, setUseBackup] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -34,7 +32,7 @@ export function MotionThumbnail({ video, playOn, mobile, mobilePoster, children 
     // The first mobile source is already in the prerendered HTML. Assigning src
     // again here would discard its buffered frames during hydration.
     const buffer = () => {
-      if (!firstMobile && playOn === 'view' && layout.matches === mobile && !clip.src) {
+      if (!firstMobile && playOn === 'view' && layout.matches === mobile && !clip.src && !clip.dataset.blocked && !reducedMotion.matches) {
         clip.preload = 'auto';
         clip.src = video;
       }
@@ -43,23 +41,66 @@ export function MotionThumbnail({ video, playOn, mobile, mobilePoster, children 
     const { signal } = listeners;
     if (mobile && !firstMobile) afterFirstPreview(buffer, signal);
     else buffer();
-    if (!clip.paused && clip.readyState >= 2) setPlaying(true);
+    // A native play event can fire while the system play badge is still visible.
+    const reveal = () => {
+      if (!clip.paused && clip.currentTime > 0 && clip.readyState >= 2) setPlaying(true);
+    };
+    clip.addEventListener('timeupdate', reveal, { signal });
+    reveal();
     const link = playOn === 'hover' ? host.closest('a') : null;
     let onScreen = false;
     let wanted = playOn === 'view';
 
+    let watchdog: number | undefined;
+    const blocked = () => {
+      if (signal.aborted || !mobile || !fallback || !onScreen || document.hidden || reducedMotion.matches || clip.dataset.blocked) return;
+      clip.dataset.blocked = 'true';
+      clip.pause();
+      clip.preload = 'none';
+      clip.load();
+      clip.dispatchEvent(new Event('previewblocked'));
+      setPlaying(false);
+      setUseBackup(true);
+    };
+
+    // Some mobile browsers silently leave play() pending even with frames available.
+    const checkStartup = () => {
+      if (!mobile || !onScreen || clip.currentTime > 0 || clip.readyState < 2 || watchdog !== undefined) return;
+      watchdog = window.setTimeout(() => {
+        watchdog = undefined;
+        if (!clip.currentTime && clip.readyState >= 2) blocked();
+      }, 1500);
+    };
+
     function sync() {
       if (!clip) return;
-      const active = onScreen && wanted && !reducedMotion.matches;
-      // Keep native autoplay available if the initial play request precedes media readiness.
-      clip.autoplay = active && mobile && !document.hidden;
+      const active = onScreen && wanted && !reducedMotion.matches && layout.matches === mobile;
+      if (!active || document.hidden) {
+        window.clearTimeout(watchdog);
+        watchdog = undefined;
+      }
+      if (clip.dataset.blocked) {
+        setUseBackup(active && !document.hidden);
+        return;
+      }
       if (active) {
         if (document.hidden) {
           clip.pause();
           return;
         }
-        if (!clip.src && (!firstMobile || clip.error)) clip.src = video;
-        if (clip.paused) startVideo(clip, false);
+        if (mobile && (clip.error || (firstMobile && clip.networkState === HTMLMediaElement.NETWORK_NO_SOURCE))) {
+          blocked();
+          return;
+        }
+        if (!clip.src && !firstMobile) clip.src = video;
+        checkStartup();
+        if (clip.paused) {
+          if (!mobile) startVideo(clip, false);
+          else void clip.play().catch((error: unknown) => {
+            // A pause on swipe cancels the request. Only switch for a policy or codec failure.
+            if (!signal.aborted && error instanceof Error && error.name !== 'AbortError') blocked();
+          });
+        }
         return;
       }
       // Off screen or no longer hovered: return to the cover and start over next time.
@@ -85,30 +126,34 @@ export function MotionThumbnail({ video, playOn, mobile, mobilePoster, children 
       const retry = () => {
         if (onScreen && clip.paused) sync();
       };
+      clip.addEventListener('error', blocked, { signal, capture: true });
+      clip.addEventListener('canplay', checkStartup, { signal });
       clip.addEventListener('canplay', retry, { signal });
       window.addEventListener('pageshow', retry, { signal });
       document.addEventListener('touchend', retry, { signal, passive: true });
     }
     document.addEventListener('visibilitychange', sync, { signal });
-    layout.addEventListener('change', buffer, { signal });
+    layout.addEventListener('change', () => { buffer(); sync(); }, { signal });
     reducedMotion.addEventListener('change', sync, { signal });
 
     return () => {
+      window.clearTimeout(watchdog);
       observer.disconnect();
       listeners.abort();
-      clip.autoplay = false;
       clip.pause();
     };
-  }, [playOn, video, mobile, firstMobile]);
+  }, [playOn, video, mobile, firstMobile, fallback]);
 
   return (
     <span ref={hostRef} className={playing ? 'lab-motion is-playing' : 'lab-motion'}>
       {children}
       <video ref={clipRef} aria-hidden="true" tabIndex={-1} preload={firstMobile ? 'auto' : 'none'}
-        poster={mobilePoster} autoPlay={firstMobile} loop muted playsInline
-        disablePictureInPicture onPlaying={() => setPlaying(true)}>
+        loop muted playsInline
+        data-opening={firstMobile || undefined} disablePictureInPicture>
         {firstMobile && <source media="(max-width: 760px) and (prefers-reduced-motion: no-preference)" src={video} type="video/mp4" />}
       </video>
+      {useBackup && <img className="lab-loop-backup" src={fallback} alt="" aria-hidden="true"
+        onError={() => setUseBackup(false)} />}
     </span>
   );
 }

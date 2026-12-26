@@ -1,9 +1,9 @@
 // Keep background requests from starving the opening loop on slower phones.
 // A swipe or a scroll still loads the newly visible artwork or desk immediately.
 export function afterFirstPreview(load: () => void, signal: AbortSignal) {
-  const first = document.querySelector<HTMLVideoElement>('.lab-mobile-art video[poster]');
+  const first = document.querySelector<HTMLVideoElement>('.lab-mobile-art video[data-opening]');
   if (!first || !matchMedia('(max-width: 760px)').matches ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches || first.error) {
+      matchMedia('(prefers-reduced-motion: reduce)').matches || first.error || first.dataset.blocked) {
     load();
     return;
   }
@@ -29,5 +29,6 @@ export function afterFirstPreview(load: () => void, signal: AbortSignal) {
   first.addEventListener('progress', check, options);
   first.addEventListener('loadedmetadata', check, options);
   first.addEventListener('error', finish, options);
+  first.addEventListener('previewblocked', finish, options);
   check();
 }

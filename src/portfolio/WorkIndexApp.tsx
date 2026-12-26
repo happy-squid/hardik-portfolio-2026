@@ -41,18 +41,32 @@ function Thumbnail({ project, className, decorative = false, mobile = false, pri
   priority?: boolean;
   playOn?: 'view' | 'hover';
 }) {
-  const { src, alt, video } = project.thumbnail;
+  const { src, alt, video, mobileOpening, mobileLoop } = project.thumbnail;
+  const [openingFailed, setOpeningFailed] = useState(false);
   if (!src) {
     return <video className={className} src={video} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : alt} preload="none" muted playsInline />;
   }
+  const opening = mobile && priority && !openingFailed ? mobileOpening : undefined;
   const cover = (
     <picture>
+      {opening && <source media="(max-width: 760px) and (prefers-reduced-motion: no-preference)" type="image/webp" srcSet={opening} />}
       <source media={mobile ? '(max-width: 760px)' : '(min-width: 761px)'} srcSet={src} />
-      <img className={className} alt={decorative ? '' : alt} loading={playOn === 'view' ? 'eager' : 'lazy'}
+      <img ref={opening ? image => {
+        // The preload scanner can hit a missing opening before React hydrates.
+        if (image?.complete && !image.naturalWidth) setOpeningFailed(true);
+      } : undefined}
+        onError={opening ? () => setOpeningFailed(true) : undefined}
+        className={className} alt={decorative ? '' : alt} loading={playOn === 'view' ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'} decoding={priority ? 'auto' : 'async'} />
     </picture>
   );
-  return video ? <MotionThumbnail mobilePoster={mobile && priority ? src : undefined} mobile={mobile} video={video} playOn={playOn}>{cover}</MotionThumbnail> : cover;
+  if (!video) return cover;
+  return (
+    <MotionThumbnail firstMobile={mobile && priority} fallback={mobile ? mobileLoop : undefined}
+      mobile={mobile} video={video} playOn={playOn}>
+      {cover}
+    </MotionThumbnail>
+  );
 }
 
 type ProjectArrow = keyof typeof projectArrows;
@@ -231,7 +245,7 @@ function Footer() {
     </nav>
     <div ref={ref}>
       <Suspense fallback={<div className="lab-desk-placeholder" />}>
-        {(home && ready) || reached ? <FooterDesk playPath={playPath} eager={home} /> : <div className="lab-desk-placeholder" />}
+        {ready || reached ? <FooterDesk playPath={playPath} eager={home && ready} /> : <div className="lab-desk-placeholder" />}
       </Suspense>
     </div>
     <p className="lab-footer-note">Built with intention 🌱 · © 2026 Hardik Monga</p>
