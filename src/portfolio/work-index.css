@@ -225,6 +225,8 @@
   .lab-project-list > li { min-width: 0; scroll-snap-align: start; }
   .lab-project { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 0; align-items: start; }
   .lab-mobile-art { display: block; grid-column: 1 / -1; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #efedf0; }
+  /* Let the native poster give way to the first loop even before React attaches. */
+  .lab-mobile-art video[autoplay][poster] { opacity: 1; }
   .lab-mobile-art .lab-motion { width: 100%; height: 100%; }
   .lab-mobile-art picture { display: block; height: 100%; }
   .lab-mobile-art :is(img, video) { width: 100%; height: 100%; object-fit: contain; }

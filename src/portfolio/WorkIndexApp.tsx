@@ -14,6 +14,7 @@ import type { NameScriptControl } from './NameScriptHeading';
 import { intro, playPath, featuredProjects, workProjects, type WorkProject } from './portfolioContent';
 import { canonicalUrl, getPageMeta, getStructuredData, isPortfolioPage, pagePath, pages, siteOrigin, type LoadedPage, type PagePath } from './portfolioPages';
 import { useNearViewport } from './useNearViewport';
+import { afterFirstPreview } from './afterFirstPreview';
 import { MotionThumbnail } from './MotionThumbnail';
 
 const { name, resumeUrl, contact } = homePageData;
@@ -51,7 +52,7 @@ function Thumbnail({ project, className, decorative = false, mobile = false, pri
         fetchPriority={priority ? 'high' : 'auto'} decoding={priority ? 'auto' : 'async'} />
     </picture>
   );
-  return video ? <MotionThumbnail mobile={mobile} video={video} playOn={playOn}>{cover}</MotionThumbnail> : cover;
+  return video ? <MotionThumbnail mobilePoster={mobile && priority ? src : undefined} mobile={mobile} video={video} playOn={playOn}>{cover}</MotionThumbnail> : cover;
 }
 
 type ProjectArrow = keyof typeof projectArrows;
@@ -210,6 +211,13 @@ const renderNextProjectPreview = (props: ProjectFooterPreviewProps) => <NextProj
 function Footer() {
   const home = useLocation().pathname === '/';
   const { ref, reached } = useNearViewport('120px 0px');
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!home || ready) return;
+    const controller = new AbortController();
+    afterFirstPreview(() => setReady(true), controller.signal);
+    return () => controller.abort();
+  }, [home, ready]);
   return <footer className="lab-footer" onClick={event => {
     const link = (event.target as Element).closest('a');
     if (link?.href === window.location.href) window.scrollTo(0, 0);
@@ -223,7 +231,7 @@ function Footer() {
     </nav>
     <div ref={ref}>
       <Suspense fallback={<div className="lab-desk-placeholder" />}>
-        {home || reached ? <FooterDesk playPath={playPath} eager={home} /> : <div className="lab-desk-placeholder" />}
+        {(home && ready) || reached ? <FooterDesk playPath={playPath} eager={home} /> : <div className="lab-desk-placeholder" />}
       </Suspense>
     </div>
     <p className="lab-footer-note">Built with intention 🌱 · © 2026 Hardik Monga</p>

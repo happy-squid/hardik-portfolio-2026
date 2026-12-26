@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { afterFirstPreview } from './afterFirstPreview';
 import { startVideo } from '../components/videoPlayback';
 
 /**
@@ -7,13 +8,15 @@ import { startVideo } from '../components/videoPlayback';
  * it stands in while the video loads, when autoplay is blocked, and under reduced
  * motion. Only the visible homepage layout buffers its loops in advance.
  */
-export function MotionThumbnail({ video, playOn, mobile, children }: {
+export function MotionThumbnail({ video, playOn, mobile, mobilePoster, children }: {
   video: string;
   mobile: boolean;
+  mobilePoster?: string;
   /** Play while on screen, or only while the surrounding link is hovered or focused. */
   playOn: 'view' | 'hover';
   children: ReactNode;
 }) {
+  const firstMobile = Boolean(mobilePoster);
   const hostRef = useRef<HTMLSpanElement>(null);
   const clipRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -28,16 +31,20 @@ export function MotionThumbnail({ video, playOn, mobile, children }: {
     clip.defaultMuted = true;
     clip.muted = true;
     clip.playsInline = true;
+    // The first mobile source is already in the prerendered HTML. Assigning src
+    // again here would discard its buffered frames during hydration.
     const buffer = () => {
-      if (playOn === 'view' && layout.matches === mobile && !clip.src) {
+      if (!firstMobile && playOn === 'view' && layout.matches === mobile && !clip.src) {
         clip.preload = 'auto';
         clip.src = video;
       }
     };
-    buffer();
-    const link = playOn === 'hover' ? host.closest('a') : null;
     const listeners = new AbortController();
     const { signal } = listeners;
+    if (mobile && !firstMobile) afterFirstPreview(buffer, signal);
+    else buffer();
+    if (!clip.paused && clip.readyState >= 2) setPlaying(true);
+    const link = playOn === 'hover' ? host.closest('a') : null;
     let onScreen = false;
     let wanted = playOn === 'view';
 
@@ -51,7 +58,7 @@ export function MotionThumbnail({ video, playOn, mobile, children }: {
           clip.pause();
           return;
         }
-        if (!clip.src) clip.src = video;
+        if (!clip.src && (!firstMobile || clip.error)) clip.src = video;
         if (clip.paused) startVideo(clip, false);
         return;
       }
@@ -61,7 +68,7 @@ export function MotionThumbnail({ video, playOn, mobile, children }: {
       setPlaying(false);
     }
 
-    const threshold = mobile ? .1 : .5;
+    const threshold = mobile ? .2 : .5;
     const observer = new IntersectionObserver(entries => {
       onScreen = entries[entries.length - 1].intersectionRatio >= threshold;
       sync();
@@ -92,13 +99,16 @@ export function MotionThumbnail({ video, playOn, mobile, children }: {
       clip.autoplay = false;
       clip.pause();
     };
-  }, [playOn, video, mobile]);
+  }, [playOn, video, mobile, firstMobile]);
 
   return (
     <span ref={hostRef} className={playing ? 'lab-motion is-playing' : 'lab-motion'}>
       {children}
-      <video ref={clipRef} aria-hidden="true" tabIndex={-1} preload="none" loop muted playsInline
-        disablePictureInPicture onPlaying={() => setPlaying(true)} />
+      <video ref={clipRef} aria-hidden="true" tabIndex={-1} preload={firstMobile ? 'auto' : 'none'}
+        poster={mobilePoster} autoPlay={firstMobile} loop muted playsInline
+        disablePictureInPicture onPlaying={() => setPlaying(true)}>
+        {firstMobile && <source media="(max-width: 760px) and (prefers-reduced-motion: no-preference)" src={video} type="video/mp4" />}
+      </video>
     </span>
   );
 }
